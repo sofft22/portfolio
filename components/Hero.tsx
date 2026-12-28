@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 
 export function Hero() {
+  const [imgOk, setImgOk] = useState(false);
+
   return (
     <>
       <style>{`
@@ -11,40 +14,48 @@ export function Hero() {
           from { opacity: 0; transform: translateY(20px); }
           to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes slowPulse {
+          0%, 100% { opacity: 0.45; transform: scale(1); }
+          50% { opacity: 0.75; transform: scale(1.06); }
+        }
+        @keyframes floatSlow {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-6px); }
+        }
         .hero-a1 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
-        .hero-a2 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
-        .hero-a3 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both; }
-        .hero-a4 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both; }
+        .hero-a2 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
+        .hero-a3 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+        .hero-a4 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both; }
+        .hero-aurora { animation: slowPulse 9s ease-in-out infinite; }
+        .hero-card-float { animation: floatSlow 6s ease-in-out infinite; }
       `}</style>
 
       <section
         id="hero"
         className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#F6F1E9] text-[#2C1A1D] transition-colors duration-300 dark:bg-[#180B08] dark:text-[#FBF9F5]"
       >
-        {/* Ambient warm glow */}
-        <div
-          className="pointer-events-none absolute inset-0 dark:hidden"
-          style={{
-            background:
-              "radial-gradient(55% 45% at 15% 15%, rgba(200, 80, 45, 0.10), transparent 65%), radial-gradient(45% 45% at 88% 80%, rgba(44, 26, 29, 0.06), transparent 70%)",
-          }}
-        />
-        <div
-          className="pointer-events-none absolute inset-0 hidden dark:block"
-          style={{
-            background:
-              "radial-gradient(60% 45% at 18% 12%, rgba(224, 106, 67, 0.16), transparent 65%), radial-gradient(50% 50% at 88% 78%, rgba(200, 80, 45, 0.14), transparent 70%)",
-          }}
-        />
+        {/* Animated warm aurora glow */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="hero-aurora absolute -left-32 -top-32 h-[520px] w-[520px] rounded-full bg-[#C8502D]/15 blur-[120px] dark:bg-[#E06A43]/20" />
+          <div className="hero-aurora absolute -bottom-40 right-[-10%] h-[460px] w-[460px] rounded-full bg-[#C8502D]/10 blur-[130px] dark:bg-[#C8502D]/16" />
+        </div>
 
         {/* Grain texture */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.03] dark:opacity-[0.035]"
+          className="pointer-events-none absolute inset-0 opacity-[0.03] dark:opacity-[0.04]"
           style={{
             backgroundImage:
               "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
           }}
         />
+
+        {/* Subtle vertical editorial grid lines */}
+        <div className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1320px] grid-cols-4 px-6 lg:grid">
+          <div className="border-l border-[#2C1A1D]/[0.04] dark:border-white/[0.04]" />
+          <div className="border-l border-[#2C1A1D]/[0.04] dark:border-white/[0.04]" />
+          <div className="border-l border-[#2C1A1D]/[0.04] dark:border-white/[0.04]" />
+          <div className="border-l border-r border-[#2C1A1D]/[0.04] dark:border-white/[0.04]" />
+        </div>
 
         {/* Top spacer for fixed header */}
         <div className="h-[72px] shrink-0" />
@@ -54,7 +65,6 @@ export function Hero() {
           
           {/* LEFT COLUMN */}
           <div className="flex flex-col justify-center lg:col-span-7">
-            
             <h1
               className="hero-a1 text-[46px] leading-[0.96] tracking-[-0.025em] text-[#2C1A1D] sm:text-[64px] md:text-[78px] xl:text-[90px] dark:text-[#FBF9F5]"
               style={{ fontFamily: "var(--font-dm-serif), serif" }}
@@ -97,7 +107,7 @@ export function Hero() {
             <div className="hero-a3 mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href="#contact"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#2C1A1D] px-8 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FBF9F5] transition-all hover:bg-[#1F1315] hover:shadow-[0_10px_30px_rgba(44,26,29,0.2)] dark:bg-[#FBF9F5] dark:text-[#180B08] dark:hover:bg-white dark:hover:shadow-[0_0_35px_rgba(251,249,245,0.22)]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#2C1A1D] px-8 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FBF9F5] transition-all hover:bg-[#1F1315] hover:shadow-[0_10px_30px_rgba(44,26,29,0.25)] dark:bg-[#FBF9F5] dark:text-[#180B08] dark:hover:bg-white dark:hover:shadow-[0_0_35px_rgba(251,249,245,0.25)]"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
                 Start a Project
@@ -114,11 +124,11 @@ export function Hero() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN — SHOWCASE CARD (no floating mini card) */}
+          {/* RIGHT COLUMN — CLEAN PREVIEW CARD (NO BROKEN IMAGE ICON) */}
           <div className="hero-a2 relative flex items-center justify-center lg:col-span-5">
-            <div className="pointer-events-none absolute -inset-6 rounded-3xl bg-[#C8502D]/10 blur-3xl dark:bg-[#E06A43]/10" />
+            <div className="pointer-events-none absolute -inset-6 rounded-3xl bg-[#C8502D]/10 blur-3xl dark:bg-[#E06A43]/12" />
 
-            <div className="relative w-full max-w-[460px] overflow-hidden rounded-2xl border border-[#2C1A1D]/15 bg-white/85 shadow-[0_25px_60px_rgba(44,26,29,0.12)] backdrop-blur-xl dark:border-white/15 dark:bg-[#24120E]/90 dark:shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+            <div className="hero-card-float relative w-full max-w-[460px] overflow-hidden rounded-2xl border border-[#2C1A1D]/15 bg-white/85 shadow-[0_25px_60px_rgba(44,26,29,0.12)] backdrop-blur-xl transition-transform duration-300 hover:scale-[1.015] dark:border-white/15 dark:bg-[#24120E]/90 dark:shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
               
               {/* Browser Top Bar */}
               <div className="flex items-center justify-between border-b border-[#2C1A1D]/10 bg-[#2C1A1D]/[0.03] px-4 py-3 dark:border-white/10 dark:bg-white/[0.03]">
@@ -138,19 +148,30 @@ export function Hero() {
 
               {/* Card Body */}
               <div className="p-5">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#2C1A1D]/10 bg-[#EBE0D3] dark:border-white/10 dark:bg-[#180B08]">
-                  {/* Clean image with no broken icon / alt text */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#2C1A1D]/10 bg-gradient-to-br from-[#F3E8DC] via-[#EADBC8] to-[#DEC8B4] dark:border-white/10 dark:from-[#2B1611] dark:via-[#1F100C] dark:to-[#140A08]">
+                  
+                  {/* Only renders if image actually loads — zero broken icon */}
+                  {imgOk && (
+                    <img
+                      src="/projects/mocktopia.jpg"
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  )}
                   <img
                     src="/projects/mocktopia.jpg"
                     alt=""
                     aria-hidden="true"
-                    className="h-full w-full object-cover opacity-95 transition-transform duration-700 hover:scale-105"
-                    onError={(e) => {
-                      const el = e.currentTarget as HTMLImageElement;
-                      el.style.opacity = "0";
-                    }}
+                    className="hidden"
+                    onLoad={() => setImgOk(true)}
                   />
-                  <div className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#FBF9F5] via-transparent to-black/5 p-5 dark:from-[#180B08] dark:via-transparent dark:to-black/20">
+
+                  {/* Subtle decorative circles inside preview */}
+                  <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#C8502D]/10 blur-2xl dark:bg-[#E06A43]/15" />
+                  <div className="pointer-events-none absolute -bottom-12 -left-10 h-36 w-36 rounded-full bg-[#2C1A1D]/5 blur-2xl dark:bg-white/5" />
+
+                  {/* Overlay content */}
+                  <div className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#FBF9F5]/90 via-transparent to-transparent p-5 dark:from-[#180B08]/90">
                     <div className="flex items-start justify-between">
                       <span
                         className="rounded-full bg-[#C8502D] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-[#FBF9F5] dark:bg-[#E06A43] dark:text-[#180B08]"
