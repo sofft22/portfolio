@@ -34,10 +34,10 @@ export function Header() {
       <header className="fixed left-0 right-0 top-0 z-40 border-b border-line bg-bg text-text transition-colors duration-300">
         {/* DESKTOP */}
         <div className="mx-auto hidden h-[72px] w-full max-w-[1320px] grid-cols-3 items-center px-8 lg:grid">
-          <Link href="/" className="flex items-center gap-2.5">
-            <Logo className="h-7 w-7 shrink-0 rounded-[8px]" />
+          <Link href="/" className="flex items-center gap-3">
+            <Logo className="h-9 w-9 shrink-0 rounded-[10px]" />
             <span
-              className="text-[15px] font-bold uppercase leading-none tracking-[0.18em] text-text"
+              className="text-[16px] font-bold uppercase leading-none tracking-[0.18em] text-text"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               SoftDev<span className="text-accent">.</span>
@@ -96,9 +96,9 @@ export function Header() {
           </button>
 
           <Link href="/" className="flex items-center gap-2">
-            <Logo className="h-6 w-6 shrink-0 rounded-[7px]" />
+            <Logo className="h-8 w-8 shrink-0 rounded-[9px]" />
             <span
-              className="text-[14px] font-bold uppercase tracking-[0.18em] text-text"
+              className="text-[15px] font-bold uppercase tracking-[0.18em] text-text"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               SoftDev<span className="text-accent">.</span>
