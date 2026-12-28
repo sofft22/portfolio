@@ -11,6 +11,7 @@ const PROJECTS = [
     tagline: "Custom boxes, card checkout & orders running 24/7.",
     live: "https://mocktopiatreats.com",
     video: "/MOCKTOPIA.MP4",
+    poster: "/MOCKTOPIA.jpg",
   },
   {
     title: "Zabak Mua",
@@ -19,6 +20,7 @@ const PROJECTS = [
     tagline: "Clear services, pricing & effortless online booking.",
     live: "https://zabakmua.com",
     video: "/ZABAKMUA.MP4",
+    poster: "/ZABAKMUA.jpg",
   },
   {
     title: "Malu Luxury",
@@ -27,15 +29,14 @@ const PROJECTS = [
     tagline: "High-end editorial design built for instant trust.",
     live: "https://maluxury.co.uk",
     video: "/MALUXURY.MP4",
+    poster: "/MALUXURY.jpg",
   },
 ];
 
 function ProjectShowcase({
   project,
-  index,
 }: {
   project: (typeof PROJECTS)[number];
-  index: number;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -62,20 +63,30 @@ function ProjectShowcase({
 
   return (
     <div className="w-full border-b border-line pb-16 last:border-b-0 last:pb-0 md:pb-24">
-      {/* HUGE, TALL VIDEO SHOWCASE */}
+      {/* TALL VIDEO + BACKUP IMAGE LAYER */}
       <div className="relative w-full overflow-hidden rounded-2xl bg-surface-alt min-h-[380px] sm:min-h-[500px] md:min-h-[640px]">
+        
+        {/* Backup image layer (always behind video) */}
+        <img
+          src={project.poster}
+          alt={`${project.title} preview`}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+
+        {/* Video on top with poster fallback */}
         <video
           ref={videoRef}
           src={project.video}
+          poster={project.poster}
           muted
           loop
           playsInline
           preload="metadata"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="relative z-10 h-full w-full object-cover"
         />
 
         {/* Minimal browser bar */}
-        <div className="pointer-events-none absolute left-0 right-0 top-0 flex items-center justify-between border-b border-white/10 bg-black/35 px-4 py-3 backdrop-blur-md">
+        <div className="pointer-events-none absolute left-0 right-0 top-0 z-20 flex items-center justify-between border-b border-white/10 bg-black/35 px-4 py-3 backdrop-blur-md">
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#E06A43]" />
             <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
@@ -159,12 +170,8 @@ export function Projects() {
         </div>
 
         <div className="flex flex-col gap-16 md:gap-28">
-          {PROJECTS.map((project, index) => (
-            <ProjectShowcase
-              key={project.title}
-              project={project}
-              index={index}
-            />
+          {PROJECTS.map((project) => (
+            <ProjectShowcase key={project.title} project={project} />
           ))}
         </div>
       </div>
