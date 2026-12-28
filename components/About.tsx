@@ -40,7 +40,7 @@ export function About() {
           className="mx-auto mt-4 max-w-[580px] text-[15px] leading-[1.85] text-muted md:text-[16.5px]"
           style={{ fontFamily: "var(--font-inter), sans-serif" }}
         >
-          My process is simple: understand your business, bring the right design to life, and build a website that works smoothly across devices.
+          My process is simple: understand your business, bring the right design to life, and build a website that works smoothly across devices — with a simple dashboard so you can manage products, services, and images yourself, without paying monthly hosting fees.
         </p>
 
         <p
