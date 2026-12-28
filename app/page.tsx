@@ -4,6 +4,7 @@ import { Services } from "@/components/Services";
 import { Projects } from "@/components/Projects";
 import { About } from "@/components/About";
 import { WhyMe } from "@/components/WhyMe";
+import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
 
 export default function HomePage() {
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Projects />
       <About />
       <WhyMe />
+      <FAQ />
       <Contact />
     </main>
   );
