@@ -5,10 +5,10 @@ export function Footer() {
   return (
     <footer className="w-full border-t border-line bg-deep text-[#FBF9F5] transition-colors duration-300">
       <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-4 px-6 py-8 text-center md:flex-row md:px-10 md:text-left">
-        <Link href="/" className="flex items-center gap-2.5">
-          <Logo className="h-6 w-6 shrink-0 rounded-[7px]" />
+        <Link href="/" className="flex items-center gap-3">
+          <Logo className="h-8 w-8 shrink-0 rounded-[9px]" />
           <span
-            className="text-[14px] font-bold uppercase tracking-[0.18em]"
+            className="text-[15px] font-bold uppercase tracking-[0.18em]"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
             SoftDev<span className="text-accent">.</span>
