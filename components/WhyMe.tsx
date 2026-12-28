@@ -2,21 +2,21 @@ import { Check } from "lucide-react";
 
 const POINTS = [
   {
-    title: "No monthly hosting fees",
-    desc: "No recurring platform or plugin subscriptions — you pay once, not every month just to stay online.",
+    title: "No recurring hosting fees",
+    desc: "No expensive website platforms or unnecessary monthly hosting subscriptions. Get a website built with a stack designed to keep ongoing costs low.",
   },
   {
-    title: "You're in control",
-    desc: "Upload products, update services, swap images, and edit content yourself from a simple dashboard — no developer needed.",
+    title: "Manage it yourself",
+    desc: "Your website comes with its own admin dashboard. Add products, update prices, upload images, edit services and manage your content whenever you need to.",
     highlight: true,
   },
   {
-    title: "Built around your business",
-    desc: "Not a generic template with your logo slapped on. Designed around what you offer and how customers buy or book.",
+    title: "Designed for your business",
+    desc: "Every website is built around your brand, your services and the way your customers shop, book or get in touch. No one-size-fits-all designs.",
   },
   {
-    title: "Yours to own — 100%",
-    desc: "Your website, content, and customer data stay under your control. No lock-ins.",
+    title: "Full control, no lock-in",
+    desc: "Your website and its content remain yours. You're not tied to a website builder or dependent on a developer for everyday updates.",
   },
 ];
 
@@ -25,7 +25,7 @@ export function WhyMe() {
     <section className="w-full border-t border-line bg-bg transition-colors duration-300">
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:items-center lg:gap-16">
         
-        {/* LEFT — JUST EYEBROW + HEADING */}
+        {/* LEFT — EYEBROW + HEADING ONLY */}
         <div className="lg:col-span-5">
           <p
             className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
@@ -35,10 +35,10 @@ export function WhyMe() {
           </p>
 
           <h2
-            className="text-[36px] leading-[1.06] text-text md:text-[50px]"
+            className="text-[34px] leading-[1.08] text-text md:text-[48px]"
             style={{ fontFamily: "var(--font-dm-serif), serif" }}
           >
-            Built to work for you, not lock you in.
+            A website that&apos;s yours to own and yours to run.
           </h2>
         </div>
 
@@ -69,7 +69,7 @@ export function WhyMe() {
                   {point.title}
                 </h3>
                 <p
-                  className="mt-1 max-w-[520px] text-[13.5px] leading-[1.65] text-muted"
+                  className="mt-1 max-w-[540px] text-[13.5px] leading-[1.65] text-muted"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
                   {point.desc}
