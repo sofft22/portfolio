@@ -14,7 +14,7 @@
   "dependencies": {
     "@opennextjs/cloudflare": "1.20.13",
     "lucide-react": "^0.460.0",
-    "next": "15.4.10",
+    "next": "15.5.28",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -25,7 +25,7 @@
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.6.2",
     "eslint": "^8.57.1",
-    "eslint-config-next": "15.4.1",
+    "eslint-config-next": "15.5.28",
     "postcss": "^8.5.32",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.9.3",
@@ -35,7 +35,7 @@
     "@aws-sdk/checksums": "3.1000.24",
     "@aws-sdk/middleware-sdk-s3": "3.972.2",
     "@aws-sdk/token-providers": "3.975.0",
-    "@aws-sdk/credential-provider-login": "3.973.3",
+    "@aws-sdk/credential-provider-login": "3.973.2",
     "@aws-sdk/credential-provider-sso": "3.974.3",
     "@aws-sdk/credential-provider-web-identity": "3.973.3",
     "@aws-sdk/xml-builder": "3.972.2",
