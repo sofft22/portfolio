@@ -1,11 +1,12 @@
 const ITEMS = [
-  "You own the website — 100%",
+  "You own the website — 100% yours",
   "No monthly hosting fees",
-  "No plugin subscriptions",
-  "Operate & update it yourself",
-  "Fast, mobile-first, SEO-ready",
-  "One-time build — no lock-in",
-  "Built on Next.js & Cloudflare",
+  "No hidden plugin subscriptions",
+  "Update & run it yourself easily",
+  "Loads fast on every phone",
+  "Built so customers find you on Google",
+  "One-time build — zero lock-in",
+  "Made to turn visitors into buyers",
 ];
 
 export function MarqueeStrip() {
@@ -15,7 +16,7 @@ export function MarqueeStrip() {
         {[...ITEMS, ...ITEMS].map((item, i) => (
           <span
             key={i}
-            className="mx-6 inline-flex items-center gap-6 text-[11px] font-bold uppercase tracking-[0.22em] text-[#FBF9F5]/90"
+            className="mx-6 inline-flex items-center gap-6 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FBF9F5]/90"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
             {item}
