@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,6 +10,34 @@
     --font-montserrat: 'Montserrat', sans-serif;
     --font-dm-serif: 'DM Serif Display', serif;
     --font-bricolage: 'Bricolage Grotesque', sans-serif;
+
+    /* LIGHT MODE — Cream + Chocolate + Terracotta Bridge */
+    --bg: #FBF9F5;
+    --surface: #FFFFFF;
+    --surface-alt: #F3EEE7;
+    --text: #2C1A1D;
+    --muted: rgba(44, 26, 29, 0.65);
+    --line: rgba(44, 26, 29, 0.10);
+    --accent: #C8502D;
+    --accent-bright: #D45A34;
+    --accent-soft: rgba(200, 80, 45, 0.10);
+    --deep: #2C1A1D;
+    --on-deep: #FBF9F5;
+  }
+
+  .dark {
+    /* DARK MODE — Warm Espresso + Cream + Terracotta Bridge */
+    --bg: #24120E;
+    --surface: #321A15;
+    --surface-alt: #2B1611;
+    --text: #FBF9F5;
+    --muted: rgba(251, 249, 245, 0.66);
+    --line: rgba(251, 249, 245, 0.12);
+    --accent: #E06A43;
+    --accent-bright: #EA7A54;
+    --accent-soft: rgba(224, 106, 67, 0.14);
+    --deep: #1A0C09;
+    --on-deep: #FBF9F5;
   }
 
   * {
@@ -18,59 +46,35 @@
     margin: 0;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   html,
   body {
     max-width: 100vw;
     overflow-x: hidden;
-    background-color: #FBF9F5;
-    color: #2C1A1D;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   body {
     font-family: var(--font-inter);
   }
 
-  /* Custom Scrollbar for a premium feel */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(44, 26, 29, 0.2);
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(44, 26, 29, 0.4);
+  ::selection {
+    background-color: var(--accent);
+    color: #FBF9F5;
   }
 
-  /* Remove arrows from number inputs */
-  input[type="number"]::-webkit-inner-spin-button,
-  input[type="number"]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 }
 
 @layer utilities {
-  /* Hide scrollbar for Chrome, Safari and Opera */
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  /* Hide scrollbar for IE, Edge and Firefox */
-  .no-scrollbar {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
-  }
-}
-
-/* --- ADDED FOR THE MOVING ANNOUNCEMENT BANNER --- */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 25s linear infinite;
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }
