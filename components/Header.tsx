@@ -63,7 +63,17 @@ export function Header() {
     };
   }, [mobileMenuOpen]);
 
+  // Only transparent while sitting on top of the Hero
   const overHero = heroHeight > 0 && scrolled < heroHeight - 40;
+  const isDark = mounted && theme === "dark";
+
+  // Over hero: text color follows the hero background (cream on dark, chocolate on light)
+  // Scrolled: follows normal theme text
+  const headerTextClass = overHero
+    ? isDark
+      ? "text-[#FBF9F5]"
+      : "text-[#2C1A1D]"
+    : "text-text";
 
   return (
     <>
@@ -77,12 +87,10 @@ export function Header() {
         }}
       >
         {/* DESKTOP */}
-        <div className="mx-auto hidden h-[72px] w-full max-w-[1280px] grid-cols-3 items-center px-8 lg:grid">
+        <div className="mx-auto hidden h-[72px] w-full max-w-[1320px] grid-cols-3 items-center px-8 lg:grid">
           <Link href="/" className="flex items-center gap-2">
             <span
-              className={`text-[15px] font-bold uppercase leading-none tracking-[0.18em] ${
-                overHero ? "text-[#FBF9F5]" : "text-text"
-              }`}
+              className={`text-[15px] font-bold uppercase leading-none tracking-[0.18em] ${headerTextClass}`}
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               Boluwatife<span className="text-accent">.</span>
@@ -94,9 +102,7 @@ export function Header() {
               <a
                 key={item.label}
                 href={item.href}
-                className={`text-[11px] font-medium uppercase tracking-[0.16em] transition-opacity duration-200 hover:opacity-60 ${
-                  overHero ? "text-[#FBF9F5]" : "text-text"
-                }`}
+                className={`text-[11px] font-medium uppercase tracking-[0.16em] transition-opacity duration-200 hover:opacity-60 ${headerTextClass}`}
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
                 {item.label}
@@ -104,28 +110,28 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center justify-end gap-5">
+          <div className="flex items-center justify-end gap-4">
             <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              onClick={() => setTheme(isDark ? "light" : "dark")}
               aria-label="Toggle theme"
               className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
                 overHero
-                  ? "border-white/20 text-white hover:bg-white/10"
+                  ? isDark
+                    ? "border-white/20 text-white hover:bg-white/10"
+                    : "border-[#2C1A1D]/20 text-[#2C1A1D] hover:bg-[#2C1A1D]/5"
                   : "border-line text-text hover:bg-accent-soft"
               }`}
             >
-              {mounted && theme === "dark" ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
             <a
               href="#contact"
               className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-all ${
                 overHero
-                  ? "bg-[#FBF9F5] text-[#1A0C09] hover:bg-white"
+                  ? isDark
+                    ? "bg-[#FBF9F5] text-[#1A0C09] hover:bg-white"
+                    : "bg-[#2C1A1D] text-[#FBF9F5] hover:bg-[#1F1315]"
                   : "bg-accent text-[#FBF9F5] hover:bg-accent-bright"
               }`}
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -137,13 +143,11 @@ export function Header() {
         </div>
 
         {/* MOBILE */}
-        <div className="mx-auto flex h-[60px] w-full max-w-[1280px] items-center justify-between px-5 lg:hidden">
+        <div className="mx-auto flex h-[60px] w-full max-w-[1320px] items-center justify-between px-5 lg:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
-            className={`-ml-2 flex h-10 w-10 items-center justify-center ${
-              overHero ? "text-[#FBF9F5]" : "text-text"
-            }`}
+            className={`-ml-2 flex h-10 w-10 items-center justify-center ${headerTextClass}`}
           >
             {mobileMenuOpen ? (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
@@ -158,28 +162,24 @@ export function Header() {
 
           <Link
             href="/"
-            className={`text-[14px] font-bold uppercase tracking-[0.18em] ${
-              overHero ? "text-[#FBF9F5]" : "text-text"
-            }`}
+            className={`text-[14px] font-bold uppercase tracking-[0.18em] ${headerTextClass}`}
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
             Boluwatife<span className="text-accent">.</span>
           </Link>
 
           <button
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            onClick={() => setTheme(isDark ? "light" : "dark")}
             aria-label="Toggle theme"
             className={`flex h-9 w-9 items-center justify-center rounded-full border ${
               overHero
-                ? "border-white/20 text-white"
+                ? isDark
+                  ? "border-white/20 text-white"
+                  : "border-[#2C1A1D]/20 text-[#2C1A1D]"
                 : "border-line text-text"
             }`}
           >
-            {mounted && theme === "dark" ? (
-              <Sun className="h-4 w-4" />
-            ) : (
-              <Moon className="h-4 w-4" />
-            )}
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
         </div>
 
