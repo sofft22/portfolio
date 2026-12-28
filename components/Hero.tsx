@@ -1,61 +1,178 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 
 export function Hero() {
   return (
     <>
       <style>{`
-        .hero-section { height: 85vh; min-height: 560px; }
-        @media (max-width: 768px) { .hero-section { height: 75vh; min-height: 480px; } }
+        .hero-wrap {
+          min-height: 100vh;
+          min-height: 100svh;
+        }
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(18px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-anim-1 { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+        .hero-anim-2 { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+        .hero-anim-3 { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
+        .hero-anim-4 { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
       `}</style>
 
-      <section id="hero" className="hero-section relative flex w-full items-center justify-center overflow-hidden bg-[#1F1315]">
-        <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/60 via-black/45 to-[#1F1315]" />
+      <section
+        id="hero"
+        className="hero-wrap relative flex w-full flex-col justify-between overflow-hidden bg-[#1A0F12] text-[#FBF9F5]"
+      >
+        {/* Subtle radial glow + grain-like depth */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 55% at 50% 0%, rgba(236, 41, 130, 0.14), transparent 70%), radial-gradient(ellipse 60% 50% at 85% 90%, rgba(251, 249, 245, 0.08), transparent 65%)",
+          }}
+        />
 
-        <div className="relative z-20 mx-auto max-w-[900px] px-6 text-center text-white">
-          <p
-            className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/70"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
-            Websites for Growing Businesses
-          </p>
+        {/* Hairline grid lines for editorial structure */}
+        <div className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1280px] grid-cols-4 px-6 lg:grid">
+          <div className="border-l border-white/[0.06]" />
+          <div className="border-l border-white/[0.06]" />
+          <div className="border-l border-white/[0.06]" />
+          <div className="border-l border-r border-white/[0.06]" />
+        </div>
 
-          <h1
-            className="text-[44px] leading-[1.05] md:text-[76px]"
-            style={{ fontFamily: "var(--font-dm-serif), serif", textShadow: "0 4px 20px rgba(0,0,0,0.25)" }}
-          >
-            Your business deserves <br className="hidden md:block" />
-            a website that sells.
-          </h1>
+        {/* TOP SPACER FOR FIXED HEADER */}
+        <div className="h-[72px] shrink-0" />
 
-          <p
-            className="mx-auto mt-6 max-w-[540px] text-[14px] leading-relaxed text-white/85 md:text-[16px]"
-            style={{ fontFamily: "var(--font-inter), sans-serif" }}
-          >
-            I design and build fast, modern websites and online stores for businesses — so you look professional, get found on Google, and turn visitors into paying customers.
-          </p>
-
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              href="#contact"
-              className="rounded-full bg-[#FBF9F5] px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2C1A1D] transition-transform hover:scale-105"
-              style={{ fontFamily: "var(--font-inter), sans-serif" }}
-            >
-              Start a Project
-            </Link>
-            <Link
-              href="#work"
-              className="rounded-full border border-white/40 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white/10"
-              style={{ fontFamily: "var(--font-inter), sans-serif" }}
-            >
-              See My Work
-            </Link>
+        {/* MAIN CENTER CONTENT */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-6 py-12 md:px-10">
+          <div className="hero-anim-1 mb-7 flex items-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/80 backdrop-blur-sm">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              </span>
+              Available for new projects
+            </span>
           </div>
 
-          <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-white/50" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
-            Fast · Mobile-First · Built to Convert
-          </p>
+          <h1
+            className="hero-anim-2 max-w-[1050px] text-[44px] leading-[0.98] tracking-[-0.02em] sm:text-[64px] md:text-[84px] lg:text-[104px]"
+            style={{ fontFamily: "var(--font-dm-serif), serif" }}
+          >
+            Websites built to{" "}
+            <span className="relative inline-block italic text-[#F5E6EB]">
+              grow
+              <svg
+                className="absolute -bottom-2 left-0 h-3 w-full text-[#EC2982]"
+                viewBox="0 0 200 12"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M2 9C50 2 150 2 198 8"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>{" "}
+            your business.
+          </h1>
+
+          <div className="hero-anim-3 mt-8 flex max-w-[980px] flex-col justify-between gap-8 md:mt-10 md:flex-row md:items-end">
+            <p
+              className="max-w-[460px] text-[15px] leading-[1.75] text-white/70 md:text-[17px]"
+              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+            >
+              I&apos;m Boluwatife Daniel — a web developer crafting fast, high-converting websites and online stores for ambitious businesses.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="#contact"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#FBF9F5] px-7 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1A0F12] transition-all hover:bg-white hover:shadow-[0_0_30px_rgba(251,249,245,0.2)]"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Start a project
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+
+              <Link
+                href="#work"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] px-7 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm transition-colors hover:border-white/40 hover:bg-white/[0.08]"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                View selected work
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* BOTTOM METADATA BAR */}
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-6 md:px-10 md:pb-8">
+          <div className="hero-anim-4 grid grid-cols-2 gap-6 border-t border-white/10 pt-5 sm:grid-cols-4 md:gap-8">
+            <div>
+              <p
+                className="text-[10px] uppercase tracking-[0.22em] text-white/40"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Focus
+              </p>
+              <p
+                className="mt-1 text-[13px] text-white/85"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                Business Sites & Stores
+              </p>
+            </div>
+
+            <div>
+              <p
+                className="text-[10px] uppercase tracking-[0.22em] text-white/40"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Stack
+              </p>
+              <p
+                className="mt-1 text-[13px] text-white/85"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                Next.js · React · TypeScript
+              </p>
+            </div>
+
+            <div>
+              <p
+                className="text-[10px] uppercase tracking-[0.22em] text-white/40"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Performance
+              </p>
+              <p
+                className="mt-1 text-[13px] text-white/85"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                Fast, mobile-first, SEO-ready
+              </p>
+            </div>
+
+            <div>
+              <p
+                className="text-[10px] uppercase tracking-[0.22em] text-white/40"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Delivery
+              </p>
+              <p
+                className="mt-1 text-[13px] text-white/85"
+                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              >
+                Worldwide · Remote
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </>
