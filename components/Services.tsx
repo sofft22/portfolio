@@ -8,7 +8,7 @@ const SERVICES = [
     points: [
       "1-page business site",
       "Contact & WhatsApp button",
-      "Edit text & images yourself",
+      "Fast, mobile-ready & found on Google",
     ],
   },
   {
