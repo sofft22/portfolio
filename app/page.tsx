@@ -7,14 +7,13 @@ import { Contact } from "@/components/Contact";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#FBF9F5]">
+    <main className="min-h-screen w-full overflow-x-hidden bg-bg text-text">
       <Hero />
       <Services />
       <Projects />
       <WhyMe />
       <About />
       <Contact />
-      {/* Footer is rendered in layout.tsx — do NOT put it here */}
     </main>
   );
 }
