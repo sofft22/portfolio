@@ -3,20 +3,20 @@ import { Check } from "lucide-react";
 const POINTS = [
   {
     title: "No recurring hosting fees",
-    desc: "No expensive website platforms or unnecessary monthly hosting subscriptions. Get a website built with a stack designed to keep ongoing costs low.",
+    desc: "No expensive platforms or unnecessary monthly hosting subscriptions. Just a cost-effective setup.",
   },
   {
     title: "Manage it yourself",
-    desc: "Your website comes with its own admin dashboard. Add products, update prices, upload images, edit services and manage your content whenever you need to.",
+    desc: "Add products, update prices, upload images and edit content anytime through your own admin dashboard.",
     highlight: true,
   },
   {
     title: "Designed for your business",
-    desc: "Every website is built around your brand, your services and the way your customers shop, book or get in touch. No one-size-fits-all designs.",
+    desc: "Built around your brand, services and how your customers shop, book or connect with you.",
   },
   {
     title: "Full control, no lock-in",
-    desc: "Your website and its content remain yours. You're not tied to a website builder or dependent on a developer for everyday updates.",
+    desc: "You own your website and content. No platform restrictions or developer dependency for everyday updates.",
   },
 ];
 
@@ -25,7 +25,7 @@ export function WhyMe() {
     <section className="w-full border-t border-line bg-bg transition-colors duration-300">
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:items-center lg:gap-16">
         
-        {/* LEFT — EYEBROW + HEADING ONLY */}
+        {/* LEFT — EYEBROW + HEADING */}
         <div className="lg:col-span-5">
           <p
             className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
@@ -69,7 +69,7 @@ export function WhyMe() {
                   {point.title}
                 </h3>
                 <p
-                  className="mt-1 max-w-[540px] text-[13.5px] leading-[1.65] text-muted"
+                  className="mt-1 max-w-[520px] text-[13.5px] leading-[1.65] text-muted"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
                   {point.desc}
