@@ -1,105 +1,59 @@
 "use client";
 
-import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { Mail } from "lucide-react";
 
-const FAQS = [
-  {
-    q: "Will I have to pay monthly fees?",
-    a: "No. Your website is built so you don't get stuck with recurring hosting or platform subscriptions. You pay a one-time build cost to get it live and own it 100%.",
-  },
-  {
-    q: "Can I update the website myself?",
-    a: "Yes. For online stores and booking sites, you get a simple admin dashboard where you can upload products, change prices, update services, and swap images without needing a developer.",
-  },
-  {
-    q: "How long does it take to build?",
-    a: "Most landing pages take about 1–2 weeks. Full online stores or booking platforms usually take 2–4 weeks depending on the features you need.",
-  },
-  {
-    q: "Do you handle the domain and going live?",
-    a: "Yes. I handle the design, build, and launch from start to finish — including connecting your domain, setting up payments, and making sure everything works smoothly on every phone.",
-  },
-  {
-    q: "How do payments and orders work?",
-    a: "For online stores, I integrate secure card payments like Stripe or Paystack, and set up an order dashboard so you can see every customer order clearly.",
-  },
-  {
-    q: "What do I need to get started?",
-    a: "Just tell me what your business does, what you want customers to do (call, book, or buy), and any photos or content you already have. We take it from there.",
-  },
-];
+function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  );
+}
 
-export function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
+export function Contact() {
   return (
     <section
-      id="faq"
-      className="w-full scroll-mt-20 border-t border-line bg-bg transition-colors duration-300"
+      id="contact"
+      className="w-full scroll-mt-20 border-t border-line bg-surface-alt/60 transition-colors duration-300"
     >
-      <div className="mx-auto max-w-[820px] px-6 py-20 md:py-28">
-        <div className="mb-12 text-center">
-          <p
-            className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
+      <div className="mx-auto max-w-[820px] px-6 py-20 text-center md:py-28">
+        <p
+          className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
+          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+        >
+          Start a Project
+        </p>
+
+        <h2
+          className="mx-auto mb-10 max-w-[680px] text-[34px] leading-[1.08] text-text md:text-[52px]"
+          style={{ fontFamily: "var(--font-dm-serif), serif" }}
+        >
+          Let&apos;s build something your business can grow with.
+        </h2>
+
+        <div className="flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+          <a
+            href="https://wa.me/2347072789513?text=Hi%20SoftDev%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20for%20my%20business."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent px-8 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FBF9F5] transition-all hover:bg-accent-bright hover:scale-[1.02] sm:w-auto"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            Common Questions
-          </p>
-          <h2
-            className="text-[34px] leading-tight text-text md:text-[48px]"
-            style={{ fontFamily: "var(--font-dm-serif), serif" }}
+            <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
+          </a>
+
+          <a
+            href="mailto:boluwatifedaniel2009@gmail.com?subject=Website%20Project%20Inquiry"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line bg-surface px-8 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-text transition-colors hover:border-accent hover:text-accent sm:w-auto"
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            Everything you need to know.
-          </h2>
-        </div>
-
-        <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
-          {FAQS.map((item, i) => {
-            const isOpen = openIndex === i;
-            return (
-              <div key={item.q}>
-                <button
-                  onClick={() => setOpenIndex(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left transition-colors hover:bg-surface-alt/50 md:px-8 md:py-6"
-                >
-                  <span
-                    className="text-[15px] font-semibold text-text md:text-[16.5px]"
-                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                  >
-                    {item.q}
-                  </span>
-                  <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                      isOpen
-                        ? "border-accent bg-accent text-[#FBF9F5]"
-                        : "border-line text-muted"
-                    }`}
-                  >
-                    {isOpen ? (
-                      <Minus className="h-3.5 w-3.5" />
-                    ) : (
-                      <Plus className="h-3.5 w-3.5" />
-                    )}
-                  </span>
-                </button>
-
-                <div
-                  className={`overflow-hidden transition-all duration-300 ${
-                    isOpen ? "max-h-[220px] opacity-100" : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <p
-                    className="px-6 pb-6 text-[14px] leading-[1.75] text-muted md:px-8 md:pb-7 md:text-[15px]"
-                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
-                  >
-                    {item.a}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+            <Mail className="h-4 w-4" /> Send an Email
+          </a>
         </div>
       </div>
     </section>
