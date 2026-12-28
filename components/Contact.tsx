@@ -1,7 +1,5 @@
 "use client";
 
-import { Mail } from "lucide-react";
-
 function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg
@@ -30,36 +28,21 @@ export function Contact() {
         </p>
 
         <h2
-          className="mx-auto mb-6 max-w-[680px] text-[34px] leading-[1.08] text-text md:text-[52px]"
+          className="mx-auto mb-10 max-w-[680px] text-[34px] leading-[1.08] text-text md:text-[52px]"
           style={{ fontFamily: "var(--font-dm-serif), serif" }}
         >
           Let&apos;s build something your business can grow with.
         </h2>
 
-        <p
-          className="mx-auto mb-10 max-w-[480px] text-[15px] leading-[1.75] text-muted md:text-[16.5px]"
-          style={{ fontFamily: "var(--font-inter), sans-serif" }}
-        >
-          Tell me what you&apos;re looking to build — I&apos;ll handle the rest.
-        </p>
-
-        <div className="flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+        <div className="flex justify-center">
           <a
             href="https://wa.me/2347072789513?text=Hi%20SoftDev%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20for%20my%20business."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent px-8 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FBF9F5] transition-all hover:bg-accent-bright hover:scale-[1.02] sm:w-auto"
+            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-accent px-9 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FBF9F5] transition-all hover:bg-accent-bright hover:scale-[1.02]"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
             <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
-          </a>
-
-          <a
-            href="mailto:boluwatifedaniel2009@gmail.com?subject=Website%20Project%20Inquiry"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line bg-surface px-8 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-text transition-colors hover:border-accent hover:text-accent sm:w-auto"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
-            <Mail className="h-4 w-4" /> Send an Email
           </a>
         </div>
       </div>
