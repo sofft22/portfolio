@@ -8,7 +8,7 @@ const SERVICES = [
     points: [
       "1-page business site",
       "Contact & WhatsApp button",
-      "Fast on every phone",
+      "Edit text & images yourself",
     ],
   },
   {
@@ -16,9 +16,9 @@ const SERVICES = [
     title: "Online Stores",
     desc: "Sell your products online with secure checkout and simple order management.",
     points: [
-      "Products & pricing",
+      "Products, prices & variations",
       "Card payments (Stripe / Paystack)",
-      "Order dashboard",
+      "Upload products yourself via dashboard",
     ],
     featured: true,
   },
@@ -29,7 +29,7 @@ const SERVICES = [
     points: [
       "Services & pricing list",
       "Online booking & deposits",
-      "No back-and-forth messages",
+      "Update services & photos yourself",
     ],
   },
 ];
