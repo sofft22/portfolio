@@ -1,16 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export function Hero() {
   return (
     <>
       <style>{`
-        .hero-wrap {
-          min-height: 100vh;
-          min-height: 100svh;
-        }
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(18px); }
           to { opacity: 1; transform: translateY(0); }
@@ -23,32 +19,32 @@ export function Hero() {
 
       <section
         id="hero"
-        className="hero-wrap relative flex w-full flex-col justify-between overflow-hidden bg-[#1A0F12] text-[#FBF9F5]"
+        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#1A0C09] text-[#FBF9F5]"
       >
-        {/* Subtle radial glow + grain-like depth */}
+        {/* Warm radial glow using the terracotta bridge */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 70% 55% at 50% 0%, rgba(236, 41, 130, 0.14), transparent 70%), radial-gradient(ellipse 60% 50% at 85% 90%, rgba(251, 249, 245, 0.08), transparent 65%)",
+              "radial-gradient(ellipse 65% 50% at 50% 0%, rgba(224, 106, 67, 0.18), transparent 70%), radial-gradient(ellipse 50% 45% at 85% 90%, rgba(251, 249, 245, 0.06), transparent 65%)",
           }}
         />
 
-        {/* Hairline grid lines for editorial structure */}
+        {/* Subtle editorial grid */}
         <div className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1280px] grid-cols-4 px-6 lg:grid">
-          <div className="border-l border-white/[0.06]" />
-          <div className="border-l border-white/[0.06]" />
-          <div className="border-l border-white/[0.06]" />
-          <div className="border-l border-r border-white/[0.06]" />
+          <div className="border-l border-white/[0.05]" />
+          <div className="border-l border-white/[0.05]" />
+          <div className="border-l border-white/[0.05]" />
+          <div className="border-l border-r border-white/[0.05]" />
         </div>
 
-        {/* TOP SPACER FOR FIXED HEADER */}
+        {/* Top spacer for fixed header */}
         <div className="h-[72px] shrink-0" />
 
-        {/* MAIN CENTER CONTENT */}
+        {/* Main content */}
         <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-6 py-12 md:px-10">
           <div className="hero-anim-1 mb-7 flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/80 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/85 backdrop-blur-sm">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -58,14 +54,14 @@ export function Hero() {
           </div>
 
           <h1
-            className="hero-anim-2 max-w-[1050px] text-[44px] leading-[0.98] tracking-[-0.02em] sm:text-[64px] md:text-[84px] lg:text-[104px]"
+            className="hero-anim-2 max-w-[1080px] text-[44px] leading-[0.98] tracking-[-0.02em] sm:text-[64px] md:text-[84px] lg:text-[104px]"
             style={{ fontFamily: "var(--font-dm-serif), serif" }}
           >
             Websites built to{" "}
             <span className="relative inline-block italic text-[#F5E6EB]">
               grow
               <svg
-                className="absolute -bottom-2 left-0 h-3 w-full text-[#EC2982]"
+                className="absolute -bottom-2 left-0 h-3 w-full text-[#E06A43]"
                 viewBox="0 0 200 12"
                 fill="none"
                 preserveAspectRatio="none"
@@ -83,7 +79,7 @@ export function Hero() {
 
           <div className="hero-anim-3 mt-8 flex max-w-[980px] flex-col justify-between gap-8 md:mt-10 md:flex-row md:items-end">
             <p
-              className="max-w-[460px] text-[15px] leading-[1.75] text-white/70 md:text-[17px]"
+              className="max-w-[470px] text-[15px] leading-[1.75] text-white/72 md:text-[17px]"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               I&apos;m Boluwatife Daniel — a web developer crafting fast, high-converting websites and online stores for ambitious businesses.
@@ -92,7 +88,7 @@ export function Hero() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="#contact"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#FBF9F5] px-7 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1A0F12] transition-all hover:bg-white hover:shadow-[0_0_30px_rgba(251,249,245,0.2)]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#FBF9F5] px-7 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1A0C09] transition-all hover:bg-white hover:shadow-[0_0_30px_rgba(251,249,245,0.22)]"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
                 Start a project
@@ -110,7 +106,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* BOTTOM METADATA BAR */}
+        {/* Bottom metadata bar */}
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-6 md:px-10 md:pb-8">
           <div className="hero-anim-4 grid grid-cols-2 gap-6 border-t border-white/10 pt-5 sm:grid-cols-4 md:gap-8">
             <div>
