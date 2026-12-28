@@ -1,19 +1,19 @@
 export function Footer() {
   return (
-    <footer className="w-full border-t border-line bg-deep text-[#FBF9F5]">
-      <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-4 px-6 py-10 text-center md:flex-row md:px-10 md:text-left">
+    <footer className="w-full border-t border-line bg-deep text-[#FBF9F5] transition-colors duration-300">
+      <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-4 px-6 py-8 text-center md:flex-row md:px-10 md:text-left">
         <span
           className="text-[14px] font-bold uppercase tracking-[0.18em]"
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
-          Boluwatife<span className="text-accent">.</span>
+          SoftDev<span className="text-accent">.</span>
         </span>
 
         <p
           className="text-[12px] text-[#FBF9F5]/60"
           style={{ fontFamily: "var(--font-inter), sans-serif" }}
         >
-          © {new Date().getFullYear()} Boluwatife Daniel. Built with Next.js & Tailwind.
+          © {new Date().getFullYear()} Boluwatife Daniel · All rights reserved.
         </p>
 
         <a
