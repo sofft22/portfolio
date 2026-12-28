@@ -17,7 +17,6 @@ export function Hero() {
         }
         .hero-a1 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
         .hero-a2 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
-        .hero-a3 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
         .hero-aurora { animation: slowPulse 10s ease-in-out infinite; }
 
         .hero-headline {
@@ -41,13 +40,13 @@ export function Hero() {
         id="hero"
         className="relative flex w-full flex-col justify-center overflow-hidden bg-[#FAF7F2] text-[#2C1A1D] transition-colors duration-300 dark:bg-[#180B08] dark:text-[#FBF9F5] lg:min-h-[100svh]"
       >
-        {/* Soft ambient warm glow */}
+        {/* Ambient glow */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="hero-aurora absolute -left-28 -top-28 h-[440px] w-[440px] rounded-full bg-[#C8502D]/[0.06] blur-[120px] dark:bg-[#E06A43]/20" />
           <div className="hero-aurora absolute -bottom-36 right-[-10%] h-[400px] w-[400px] rounded-full bg-[#C8502D]/[0.04] blur-[120px] dark:bg-[#C8502D]/16" />
         </div>
 
-        {/* Subtle grain */}
+        {/* Grain */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.018] dark:opacity-[0.04]"
           style={{
@@ -56,7 +55,7 @@ export function Hero() {
           }}
         />
 
-        {/* Subtle vertical grid lines on desktop */}
+        {/* Grid lines desktop */}
         <div className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1320px] grid-cols-4 px-6 lg:grid">
           <div className="border-l border-[#2C1A1D]/[0.035] dark:border-white/[0.04]" />
           <div className="border-l border-[#2C1A1D]/[0.035] dark:border-white/[0.04]" />
@@ -67,10 +66,10 @@ export function Hero() {
         {/* Top spacer for fixed header */}
         <div className="h-[64px] shrink-0 md:h-[72px]" />
 
-        {/* MAIN CONTENT — MORE SPACIOUS ON MOBILE */}
+        {/* MAIN CONTENT */}
         <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center justify-center px-6 py-20 text-center sm:py-24 md:px-10 md:py-20">
           
-          <h1 className="hero-headline hero-a1 max-w-[1020px] text-[46px] leading-[1.04] tracking-[-0.02em] text-[#2C1A1D] sm:text-[68px] md:text-[88px] xl:text-[106px] dark:text-[#FBF9F5]">
+          <h1 className="hero-headline hero-a1 max-w-[1020px] text-[48px] leading-[1.04] tracking-[-0.02em] text-[#2C1A1D] sm:text-[68px] md:text-[88px] xl:text-[106px] dark:text-[#FBF9F5]">
             Websites built
             <br />
             to{" "}
@@ -95,15 +94,8 @@ export function Hero() {
             business.
           </h1>
 
-          <p
-            className="hero-a2 mx-auto mt-8 max-w-[480px] text-[15.5px] font-medium leading-[1.75] text-[#2C1A1D]/75 sm:mt-10 md:text-[18px] dark:text-white/75"
-            style={{ fontFamily: "var(--font-inter), sans-serif" }}
-          >
-            Fast websites and online stores that turn visitors into paying customers.
-          </p>
-
-          {/* SIDE-BY-SIDE CTAS — with generous top spacing on mobile */}
-          <div className="hero-a3 mt-12 flex w-full max-w-[420px] flex-row items-stretch justify-center gap-3 sm:mt-14 sm:max-w-none sm:gap-4">
+          {/* CTAs side-by-side */}
+          <div className="hero-a2 mt-12 flex w-full max-w-[420px] flex-row items-stretch justify-center gap-3 sm:mt-14 sm:max-w-none sm:gap-4">
             <Link
               href="#contact"
               className="group inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#2C1A1D] px-4 py-4 text-[10px] font-bold uppercase tracking-[0.14em] text-[#FBF9F5] transition-all hover:bg-[#1F1315] hover:shadow-[0_10px_30px_rgba(44,26,29,0.22)] sm:flex-none sm:px-8 sm:text-[11px] sm:tracking-[0.18em] dark:bg-[#FBF9F5] dark:text-[#180B08] dark:hover:bg-white dark:hover:shadow-[0_0_35px_rgba(251,249,245,0.22)]"
