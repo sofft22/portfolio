@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Sun, Moon, ArrowUpRight } from "lucide-react";
+import { Logo } from "@/components/Logo";
 
 const NAV = [
   { label: "Services", href: "#services" },
@@ -30,12 +31,11 @@ export function Header() {
 
   return (
     <>
-      <header
-        className="fixed left-0 right-0 top-0 z-40 border-b border-line bg-bg text-text transition-colors duration-300"
-      >
+      <header className="fixed left-0 right-0 top-0 z-40 border-b border-line bg-bg text-text transition-colors duration-300">
         {/* DESKTOP */}
         <div className="mx-auto hidden h-[72px] w-full max-w-[1320px] grid-cols-3 items-center px-8 lg:grid">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2.5">
+            <Logo className="h-7 w-7 shrink-0 rounded-[8px]" />
             <span
               className="text-[15px] font-bold uppercase leading-none tracking-[0.18em] text-text"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -95,12 +95,14 @@ export function Header() {
             )}
           </button>
 
-          <Link
-            href="/"
-            className="text-[14px] font-bold uppercase tracking-[0.18em] text-text"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
-            SoftDev<span className="text-accent">.</span>
+          <Link href="/" className="flex items-center gap-2">
+            <Logo className="h-6 w-6 shrink-0 rounded-[7px]" />
+            <span
+              className="text-[14px] font-bold uppercase tracking-[0.18em] text-text"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              SoftDev<span className="text-accent">.</span>
+            </span>
           </Link>
 
           <button
