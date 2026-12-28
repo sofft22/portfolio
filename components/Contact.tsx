@@ -21,7 +21,7 @@ export function Contact() {
       id="contact"
       className="w-full scroll-mt-20 border-t border-line bg-surface-alt/60 transition-colors duration-300"
     >
-      <div className="mx-auto max-w-[860px] px-6 py-20 text-center md:py-28">
+      <div className="mx-auto max-w-[820px] px-6 py-20 text-center md:py-28">
         <p
           className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -30,24 +30,17 @@ export function Contact() {
         </p>
 
         <h2
-          className="mx-auto mb-6 max-w-[700px] text-[34px] leading-[1.08] text-text md:text-[52px]"
+          className="mx-auto mb-6 max-w-[680px] text-[34px] leading-[1.08] text-text md:text-[52px]"
           style={{ fontFamily: "var(--font-dm-serif), serif" }}
         >
           Let&apos;s build something your business can grow with.
         </h2>
 
         <p
-          className="mx-auto mb-4 max-w-[540px] text-[15px] leading-[1.8] text-muted md:text-[16.5px]"
+          className="mx-auto mb-10 max-w-[480px] text-[15px] leading-[1.75] text-muted md:text-[16.5px]"
           style={{ fontFamily: "var(--font-inter), sans-serif" }}
         >
-          Need a website for your business? Whether it&apos;s a business website, an online store or a custom website, I&apos;m ready to bring your idea to life.
-        </p>
-
-        <p
-          className="mx-auto mb-10 max-w-[520px] text-[15px] leading-[1.8] text-muted md:text-[16.5px]"
-          style={{ fontFamily: "var(--font-inter), sans-serif" }}
-        >
-          Tell me what you&apos;re looking to build, and let&apos;s get your project started.
+          Tell me what you&apos;re looking to build — I&apos;ll handle the rest.
         </p>
 
         <div className="flex flex-col items-center justify-center gap-3.5 sm:flex-row">
