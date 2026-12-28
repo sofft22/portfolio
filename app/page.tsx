@@ -2,8 +2,8 @@ import { Hero } from "@/components/Hero";
 import { MarqueeStrip } from "@/components/MarqueeStrip";
 import { Services } from "@/components/Services";
 import { Projects } from "@/components/Projects";
-import { WhyMe } from "@/components/WhyMe";
 import { About } from "@/components/About";
+import { WhyMe } from "@/components/WhyMe";
 import { Contact } from "@/components/Contact";
 
 export default function HomePage() {
@@ -13,8 +13,8 @@ export default function HomePage() {
       <MarqueeStrip />
       <Services />
       <Projects />
-      <WhyMe />
       <About />
+      <WhyMe />
       <Contact />
     </main>
   );
