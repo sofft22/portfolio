@@ -16,27 +16,8 @@ export function Header() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(0);
-  const [heroHeight, setHeroHeight] = useState(0);
 
   useEffect(() => setMounted(true), []);
-
-  useEffect(() => {
-    const measure = () => {
-      const el = document.getElementById("hero");
-      if (el) setHeroHeight(el.offsetHeight);
-      else setHeroHeight(0);
-    };
-    setTimeout(measure, 100);
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
@@ -45,31 +26,18 @@ export function Header() {
     };
   }, [mobileMenuOpen]);
 
-  const overHero = heroHeight > 0 && scrolled < heroHeight - 40;
   const isDark = mounted && theme === "dark";
-
-  // Over hero: text color follows the hero background (cream on dark, chocolate on light)
-  // Scrolled: follows normal theme text
-  const headerTextClass = overHero
-    ? isDark
-      ? "text-[#FBF9F5]"
-      : "text-[#2C1A1D]"
-    : "text-text";
 
   return (
     <>
       <header
-        className="fixed left-0 right-0 top-0 z-40 transition-[background-color,border-color] duration-300 ease-out"
-        style={{
-          backgroundColor: overHero ? "transparent" : "var(--bg)",
-          borderBottom: overHero ? "1px solid transparent" : "1px solid var(--line)",
-        }}
+        className="fixed left-0 right-0 top-0 z-40 border-b border-line bg-bg text-text transition-colors duration-300"
       >
         {/* DESKTOP */}
         <div className="mx-auto hidden h-[72px] w-full max-w-[1320px] grid-cols-3 items-center px-8 lg:grid">
           <Link href="/" className="flex items-center gap-2">
             <span
-              className={`text-[15px] font-bold uppercase leading-none tracking-[0.18em] ${headerTextClass}`}
+              className="text-[15px] font-bold uppercase leading-none tracking-[0.18em] text-text"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               SoftDev<span className="text-accent">.</span>
@@ -81,7 +49,7 @@ export function Header() {
               <a
                 key={item.label}
                 href={item.href}
-                className={`text-[11px] font-medium uppercase tracking-[0.16em] transition-opacity duration-200 hover:opacity-60 ${headerTextClass}`}
+                className="text-[11px] font-medium uppercase tracking-[0.16em] text-text transition-opacity duration-200 hover:opacity-60"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
                 {item.label}
@@ -93,26 +61,14 @@ export function Header() {
             <button
               onClick={() => setTheme(isDark ? "light" : "dark")}
               aria-label="Toggle theme"
-              className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
-                overHero
-                  ? isDark
-                    ? "border-white/20 text-white hover:bg-white/10"
-                    : "border-[#2C1A1D]/20 text-[#2C1A1D] hover:bg-[#2C1A1D]/5"
-                  : "border-line text-text hover:bg-accent-soft"
-              }`}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-text transition-colors hover:bg-accent-soft"
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
             <a
               href="#contact"
-              className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-all ${
-                overHero
-                  ? isDark
-                    ? "bg-[#FBF9F5] text-[#1A0C09] hover:bg-white"
-                    : "bg-[#2C1A1D] text-[#FBF9F5] hover:bg-[#1F1315]"
-                  : "bg-accent text-[#FBF9F5] hover:bg-accent-bright"
-              }`}
+              className="inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#FBF9F5] transition-all hover:bg-accent-bright"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               Start a Project
@@ -126,7 +82,7 @@ export function Header() {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
-            className={`-ml-2 flex h-10 w-10 items-center justify-center ${headerTextClass}`}
+            className="-ml-2 flex h-10 w-10 items-center justify-center text-text"
           >
             {mobileMenuOpen ? (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
@@ -141,7 +97,7 @@ export function Header() {
 
           <Link
             href="/"
-            className={`text-[14px] font-bold uppercase tracking-[0.18em] ${headerTextClass}`}
+            className="text-[14px] font-bold uppercase tracking-[0.18em] text-text"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
             SoftDev<span className="text-accent">.</span>
@@ -150,13 +106,7 @@ export function Header() {
           <button
             onClick={() => setTheme(isDark ? "light" : "dark")}
             aria-label="Toggle theme"
-            className={`flex h-9 w-9 items-center justify-center rounded-full border ${
-              overHero
-                ? isDark
-                  ? "border-white/20 text-white"
-                  : "border-[#2C1A1D]/20 text-[#2C1A1D]"
-                : "border-line text-text"
-            }`}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-text"
           >
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
