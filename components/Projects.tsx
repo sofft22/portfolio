@@ -11,7 +11,7 @@ const PROJECTS = [
     tagline: "Custom boxes, card checkout & orders running 24/7.",
     live: "https://mocktopiatreats.com",
     video: "/MOCKTOPIA.MP4",
-    poster: "/MOCKTOPIA.jpg",
+    poster: "/MOCKTOPIA.PNG",
   },
   {
     title: "Zabak Mua",
@@ -20,16 +20,16 @@ const PROJECTS = [
     tagline: "Clear services, pricing & effortless online booking.",
     live: "https://zabakmua.com",
     video: "/ZABAKMUA.MP4",
-    poster: "/ZABAKMUA.jpg",
+    poster: "/ZABAKMUA.PNG",
   },
   {
-    title: "Malu Luxury",
+    title: "M.A Luxury",
     domain: "maluxury.co.uk",
     type: "Luxury Brand Website",
     tagline: "High-end editorial design built for instant trust.",
     live: "https://maluxury.co.uk",
     video: "/MALUXURY.MP4",
-    poster: "/MALUXURY.jpg",
+    poster: "/M.A LUXURY.PNG",
   },
 ];
 
@@ -63,17 +63,20 @@ function ProjectShowcase({
 
   return (
     <div className="w-full border-b border-line pb-16 last:border-b-0 last:pb-0 md:pb-24">
-      {/* TALL VIDEO + BACKUP IMAGE LAYER */}
-      <div className="relative w-full overflow-hidden rounded-2xl bg-surface-alt min-h-[380px] sm:min-h-[500px] md:min-h-[640px]">
+      {/* HUGE EDGE-TO-EDGE VIDEO AREA ON MOBILE — NO CARD BOX */}
+      <div className="relative w-full overflow-hidden bg-surface-alt min-h-[440px] sm:min-h-[540px] md:min-h-[660px]">
         
-        {/* Backup image layer (always behind video) */}
+        {/* Backup PNG behind video */}
         <img
           src={project.poster}
           alt={`${project.title} preview`}
           className="absolute inset-0 h-full w-full object-cover"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).style.opacity = "0";
+          }}
         />
 
-        {/* Video on top with poster fallback */}
+        {/* Video with poster fallback */}
         <video
           ref={videoRef}
           src={project.video}
@@ -145,8 +148,8 @@ export function Projects() {
       id="work"
       className="w-full scroll-mt-20 border-t border-line bg-surface-alt/50 transition-colors duration-300"
     >
-      <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 md:px-10 md:py-28">
-        <div className="mb-12 flex flex-col justify-between gap-4 md:mb-20 md:flex-row md:items-end">
+      <div className="mx-auto max-w-[1280px] px-3 py-16 sm:px-6 md:px-10 md:py-28">
+        <div className="mb-12 flex flex-col justify-between gap-4 px-2 md:mb-20 md:flex-row md:items-end md:px-0">
           <div>
             <p
               className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
