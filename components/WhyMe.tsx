@@ -1,71 +1,109 @@
-import { Wallet, SlidersHorizontal, Sparkles, ShieldCheck } from "lucide-react";
+import { Check, LayoutDashboard, ShieldCheck, Sparkles } from "lucide-react";
 
-const REASONS = [
+const POINTS = [
   {
-    icon: Wallet,
     title: "No monthly hosting fees",
-    desc: "Built on a modern stack that avoids recurring platform and plugin fees. You pay once to build it — not every month just to keep your website online.",
+    desc: "Built on a modern stack with no recurring platform or plugin subscriptions — you pay once, not every month just to stay online.",
   },
   {
-    icon: SlidersHorizontal,
     title: "You're in control",
-    desc: "No developer needed for simple changes. Your website comes with a simple admin dashboard so you can upload products, update services, swap images, and edit content yourself anytime.",
+    desc: "Upload products, update services, swap images, and edit content yourself from a simple dashboard — no developer needed for small changes.",
+    highlight: true,
   },
   {
-    icon: Sparkles,
     title: "Built around your business",
-    desc: "Not another generic template with your logo slapped on. Every section is designed around what you actually offer and how your customers buy or book from you.",
+    desc: "Not another generic template with your logo attached. Designed around what you offer and how customers buy or book from you.",
   },
   {
-    icon: ShieldCheck,
     title: "Yours to own — 100%",
-    desc: "Your website, your content, and your customer data stay under your control. No lock-ins, no hidden builder fees, and no dependence on anyone else to run your online presence.",
+    desc: "Your website, content, and customer data stay under your control. No lock-ins or dependence on a third-party builder.",
   },
 ];
 
 export function WhyMe() {
   return (
     <section className="w-full border-t border-line bg-bg transition-colors duration-300">
-      <div className="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-28">
-        <div className="mb-14 text-center">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:gap-16">
+        
+        {/* LEFT — EDITORIAL HEADING */}
+        <div className="flex flex-col justify-center lg:col-span-5">
           <p
             className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
             Why Work With Me
           </p>
+
           <h2
-            className="text-[34px] leading-tight text-text md:text-[50px]"
+            className="text-[36px] leading-[1.06] text-text md:text-[50px]"
             style={{ fontFamily: "var(--font-dm-serif), serif" }}
           >
-            No monthly fees. No lock-in. Built for you.
+            Built to work for you, not lock you in.
           </h2>
-        </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {REASONS.map((reason) => (
-            <div
-              key={reason.title}
-              className="flex flex-col rounded-2xl border border-line bg-surface p-6"
-            >
-              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-accent-soft">
-                <reason.icon className="h-5 w-5 text-accent" />
-              </div>
-              <h3
-                className="mb-2.5 text-[17px] font-semibold text-text"
+          <p
+            className="mt-5 max-w-[420px] text-[15px] leading-[1.75] text-muted"
+            style={{ fontFamily: "var(--font-inter), sans-serif" }}
+          >
+            Most businesses get stuck paying monthly fees or relying on a developer for tiny changes. I build websites that give you full control from day one.
+          </p>
+
+          <div className="mt-8 inline-flex items-center gap-3 rounded-2xl border border-line bg-surface px-5 py-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+              <LayoutDashboard className="h-5 w-5" />
+            </div>
+            <div>
+              <p
+                className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
-                {reason.title}
-              </h3>
+                Included with every build
+              </p>
               <p
-                className="text-[13.5px] leading-[1.7] text-muted"
+                className="mt-0.5 text-[13.5px] font-medium text-text"
                 style={{ fontFamily: "var(--font-inter), sans-serif" }}
               >
-                {reason.desc}
+                Simple dashboard to manage your content yourself
               </p>
+            </div>
+          </div>
+        </div>
+
+        {/* RIGHT — CLEAN HAIRLINE LIST (NO 4 BOXES) */}
+        <div className="flex flex-col justify-center divide-y divide-line lg:col-span-7">
+          {POINTS.map((point) => (
+            <div
+              key={point.title}
+              className="flex gap-4 py-6 first:pt-0 last:pb-0"
+            >
+              <div
+                className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
+                  point.highlight
+                    ? "bg-accent text-[#FBF9F5]"
+                    : "border border-line bg-surface text-accent"
+                }`}
+              >
+                <Check className="h-3.5 w-3.5" />
+              </div>
+
+              <div>
+                <h3
+                  className="text-[18px] font-semibold text-text"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  {point.title}
+                </h3>
+                <p
+                  className="mt-1.5 max-w-[560px] text-[14px] leading-[1.7] text-muted"
+                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                >
+                  {point.desc}
+                </p>
+              </div>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );
