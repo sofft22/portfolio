@@ -12,17 +12,16 @@ export function Hero() {
           to { opacity: 1; transform: translateY(0); }
         }
         .hero-a1 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
-        .hero-a2 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
-        .hero-a3 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
-        .hero-a4 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both; }
-        .hero-a5 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both; }
+        .hero-a2 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+        .hero-a3 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both; }
+        .hero-a4 { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both; }
       `}</style>
 
       <section
         id="hero"
         className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#F6F1E9] text-[#2C1A1D] transition-colors duration-300 dark:bg-[#180B08] dark:text-[#FBF9F5]"
       >
-        {/* Ambient warm glow — stronger terracotta in dark, soft peach in light */}
+        {/* Ambient warm glow */}
         <div
           className="pointer-events-none absolute inset-0 dark:hidden"
           style={{
@@ -38,7 +37,7 @@ export function Hero() {
           }}
         />
 
-        {/* Subtle grain */}
+        {/* Grain texture */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.03] dark:opacity-[0.035]"
           style={{
@@ -56,26 +55,8 @@ export function Hero() {
           {/* LEFT COLUMN */}
           <div className="flex flex-col justify-center lg:col-span-7">
             
-            {/* Status pill */}
-            <div className="hero-a1 mb-7 flex items-center gap-3">
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-[#2C1A1D]/15 bg-white/70 px-4 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#2C1A1D]/85 backdrop-blur-md dark:border-white/15 dark:bg-white/[0.04] dark:text-white/85">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                Available for new projects
-              </span>
-              <span
-                className="hidden text-[11px] uppercase tracking-[0.18em] text-[#2C1A1D]/45 sm:inline dark:text-white/40"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                / 2026
-              </span>
-            </div>
-
-            {/* Headline */}
             <h1
-              className="hero-a2 text-[46px] leading-[0.96] tracking-[-0.025em] text-[#2C1A1D] sm:text-[64px] md:text-[78px] xl:text-[90px] dark:text-[#FBF9F5]"
+              className="hero-a1 text-[46px] leading-[0.96] tracking-[-0.025em] text-[#2C1A1D] sm:text-[64px] md:text-[78px] xl:text-[90px] dark:text-[#FBF9F5]"
               style={{ fontFamily: "var(--font-dm-serif), serif" }}
             >
               Websites built
@@ -102,16 +83,18 @@ export function Hero() {
               business.
             </h1>
 
-            {/* Subcopy */}
             <p
-              className="hero-a3 mt-7 max-w-[480px] text-[15px] leading-[1.75] text-[#2C1A1D]/70 md:text-[16.5px] dark:text-white/70"
+              className="hero-a2 mt-7 max-w-[480px] text-[15px] leading-[1.75] text-[#2C1A1D]/70 md:text-[16.5px] dark:text-white/70"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
-              I&apos;m <span className="font-medium text-[#2C1A1D] dark:text-white/95">Boluwatife Daniel</span> — a web developer designing and building fast, high-converting websites and online stores for ambitious brands.
+              I&apos;m{" "}
+              <span className="font-medium text-[#2C1A1D] dark:text-white/95">
+                SoftDev
+              </span>{" "}
+              — a web developer designing and building fast, high-converting websites and online stores for ambitious brands.
             </p>
 
-            {/* CTAs */}
-            <div className="hero-a4 mt-9 flex flex-wrap items-center gap-4">
+            <div className="hero-a3 mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href="#contact"
                 className="group inline-flex items-center gap-2.5 rounded-full bg-[#2C1A1D] px-8 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FBF9F5] transition-all hover:bg-[#1F1315] hover:shadow-[0_10px_30px_rgba(44,26,29,0.2)] dark:bg-[#FBF9F5] dark:text-[#180B08] dark:hover:bg-white dark:hover:shadow-[0_0_35px_rgba(251,249,245,0.22)]"
@@ -131,9 +114,8 @@ export function Hero() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN — SHOWCASE CARD */}
-          <div className="hero-a3 relative flex items-center justify-center lg:col-span-5">
-            
+          {/* RIGHT COLUMN — SHOWCASE CARD (no floating mini card) */}
+          <div className="hero-a2 relative flex items-center justify-center lg:col-span-5">
             <div className="pointer-events-none absolute -inset-6 rounded-3xl bg-[#C8502D]/10 blur-3xl dark:bg-[#E06A43]/10" />
 
             <div className="relative w-full max-w-[460px] overflow-hidden rounded-2xl border border-[#2C1A1D]/15 bg-white/85 shadow-[0_25px_60px_rgba(44,26,29,0.12)] backdrop-blur-xl dark:border-white/15 dark:bg-[#24120E]/90 dark:shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
@@ -157,12 +139,15 @@ export function Hero() {
               {/* Card Body */}
               <div className="p-5">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#2C1A1D]/10 bg-[#EBE0D3] dark:border-white/10 dark:bg-[#180B08]">
+                  {/* Clean image with no broken icon / alt text */}
                   <img
                     src="/projects/mocktopia.jpg"
-                    alt="Mocktopia Treats"
+                    alt=""
+                    aria-hidden="true"
                     className="h-full w-full object-cover opacity-95 transition-transform duration-700 hover:scale-105"
                     onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).style.display = "none";
+                      const el = e.currentTarget as HTMLImageElement;
+                      el.style.opacity = "0";
                     }}
                   />
                   <div className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#FBF9F5] via-transparent to-black/5 p-5 dark:from-[#180B08] dark:via-transparent dark:to-black/20">
@@ -220,33 +205,12 @@ export function Hero() {
                 </div>
               </div>
             </div>
-
-            {/* Floating mini card */}
-            <div className="absolute -bottom-5 -left-4 hidden items-center gap-3 rounded-xl border border-[#2C1A1D]/15 bg-white/95 px-4 py-3 shadow-xl backdrop-blur-md dark:border-white/15 dark:bg-[#24120E]/95 sm:flex">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C8502D]/12 text-[#C8502D] dark:bg-[#E06A43]/15 dark:text-[#E06A43]">
-                <Sparkles className="h-4 w-4" />
-              </div>
-              <div>
-                <p
-                  className="text-[9px] uppercase tracking-[0.18em] text-[#2C1A1D]/50 dark:text-white/45"
-                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                >
-                  Built For Conversion
-                </p>
-                <p
-                  className="text-[12px] font-medium text-[#2C1A1D]/90 dark:text-white/90"
-                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
-                >
-                  Fast · SEO-Ready · Mobile-First
-                </p>
-              </div>
-            </div>
           </div>
         </div>
 
         {/* BOTTOM BAR */}
         <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 pb-6 md:px-10 md:pb-7">
-          <div className="hero-a5 grid grid-cols-2 gap-6 border-t border-[#2C1A1D]/10 pt-5 dark:border-white/10 sm:grid-cols-4 md:gap-8">
+          <div className="hero-a4 grid grid-cols-2 gap-6 border-t border-[#2C1A1D]/10 pt-5 dark:border-white/10 sm:grid-cols-4 md:gap-8">
             <div>
               <p
                 className="text-[10px] uppercase tracking-[0.22em] text-[#2C1A1D]/45 dark:text-white/40"
