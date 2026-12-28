@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useTheme } from "next-themes";
+import { Sun, Moon, ArrowUpRight } from "lucide-react";
 
 const NAV = [
   { label: "Services", href: "#services" },
@@ -11,6 +13,8 @@ const NAV = [
 ];
 
 export function Header() {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(0);
   const [hidden, setHidden] = useState(false);
@@ -18,6 +22,8 @@ export function Header() {
 
   const lastY = useRef(0);
   const ticking = useRef(false);
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const measure = () => {
@@ -52,31 +58,34 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [mobileMenuOpen]);
 
   const overHero = heroHeight > 0 && scrolled < heroHeight - 40;
-  const textClass = overHero ? "text-white" : "text-[#2C1A1D]";
 
   return (
     <>
       <header
-        className={`fixed left-0 right-0 top-0 z-40 transition-[background-color,border-color,transform,color] duration-300 ease-out ${
+        className={`fixed left-0 right-0 top-0 z-40 transition-[background-color,border-color,transform] duration-300 ease-out ${
           hidden ? "-translate-y-full" : "translate-y-0"
         }`}
         style={{
-          backgroundColor: overHero ? "transparent" : "#FBF9F5",
-          borderBottom: overHero ? "1px solid transparent" : "1px solid rgba(44, 26, 29, 0.1)",
+          backgroundColor: overHero ? "transparent" : "var(--bg)",
+          borderBottom: overHero ? "1px solid transparent" : "1px solid var(--line)",
         }}
       >
         {/* DESKTOP */}
-        <div className="mx-auto hidden h-[72px] w-full max-w-7xl grid-cols-3 items-center px-8 lg:grid">
-          <Link href="/" className="flex items-center">
+        <div className="mx-auto hidden h-[72px] w-full max-w-[1280px] grid-cols-3 items-center px-8 lg:grid">
+          <Link href="/" className="flex items-center gap-2">
             <span
-              className={`uppercase leading-none tracking-[0.15em] text-[18px] ${textClass}`}
-              style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 600 }}
+              className={`text-[15px] font-bold uppercase leading-none tracking-[0.18em] ${
+                overHero ? "text-[#FBF9F5]" : "text-text"
+              }`}
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
-              YourName
+              Boluwatife<span className="text-accent">.</span>
             </span>
           </Link>
 
@@ -85,52 +94,101 @@ export function Header() {
               <a
                 key={item.label}
                 href={item.href}
-                className={`text-[11px] tracking-[0.15em] uppercase transition-opacity duration-300 hover:opacity-60 ${textClass}`}
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                className={`text-[11px] font-medium uppercase tracking-[0.16em] transition-opacity duration-200 hover:opacity-60 ${
+                  overHero ? "text-[#FBF9F5]" : "text-text"
+                }`}
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex justify-end">
-            <a
-              href="https://github.com/sofft22"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`text-[11px] tracking-[0.15em] uppercase transition-opacity duration-300 hover:opacity-60 ${textClass}`}
-              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+          <div className="flex items-center justify-end gap-5">
+            <button
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label="Toggle theme"
+              className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+                overHero
+                  ? "border-white/20 text-white hover:bg-white/10"
+                  : "border-line text-text hover:bg-accent-soft"
+              }`}
             >
-              GitHub ↗
+              {mounted && theme === "dark" ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </button>
+
+            <a
+              href="#contact"
+              className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-all ${
+                overHero
+                  ? "bg-[#FBF9F5] text-[#1A0C09] hover:bg-white"
+                  : "bg-accent text-[#FBF9F5] hover:bg-accent-bright"
+              }`}
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Start a Project
+              <ArrowUpRight className="h-3 w-3" />
             </a>
           </div>
         </div>
 
         {/* MOBILE */}
-        <div className="mx-auto flex h-[56px] w-full max-w-7xl items-center justify-between px-5 lg:hidden">
+        <div className="mx-auto flex h-[60px] w-full max-w-[1280px] items-center justify-between px-5 lg:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
-            className={`-ml-2 flex h-10 w-10 items-center justify-center ${textClass}`}
+            className={`-ml-2 flex h-10 w-10 items-center justify-center ${
+              overHero ? "text-[#FBF9F5]" : "text-text"
+            }`}
           >
             {mobileMenuOpen ? (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
             ) : (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
             )}
           </button>
 
-          <Link href="/" className={`uppercase tracking-[0.15em] text-[16px] ${textClass}`} style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 600 }}>
-            YourName
+          <Link
+            href="/"
+            className={`text-[14px] font-bold uppercase tracking-[0.18em] ${
+              overHero ? "text-[#FBF9F5]" : "text-text"
+            }`}
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          >
+            Boluwatife<span className="text-accent">.</span>
           </Link>
 
-          <div className="w-10" />
+          <button
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label="Toggle theme"
+            className={`flex h-9 w-9 items-center justify-center rounded-full border ${
+              overHero
+                ? "border-white/20 text-white"
+                : "border-line text-text"
+            }`}
+          >
+            {mounted && theme === "dark" ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
+          </button>
         </div>
 
         {/* MOBILE MENU */}
         <div
-          className={`absolute left-4 right-4 top-[64px] z-50 overflow-hidden rounded-2xl bg-[#FBF9F5] shadow-2xl border border-[#2C1A1D]/10 transition-all duration-300 lg:hidden ${
-            mobileMenuOpen ? "max-h-[60vh] opacity-100 translate-y-0" : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"
+          className={`absolute left-4 right-4 top-[68px] z-50 overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl transition-all duration-300 lg:hidden ${
+            mobileMenuOpen
+              ? "max-h-[65vh] opacity-100 translate-y-0"
+              : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"
           }`}
         >
           <nav className="flex flex-col p-2">
@@ -139,27 +197,26 @@ export function Header() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-4 py-4 text-[13px] uppercase tracking-[0.1em] text-[#2C1A1D] hover:bg-[#2C1A1D]/5"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
+                className="rounded-xl px-4 py-4 text-[13px] uppercase tracking-[0.12em] text-text transition-colors hover:bg-accent-soft"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
                 {item.label}
               </a>
             ))}
             <a
-              href="https://github.com/sofft22"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl px-4 py-4 text-[13px] uppercase tracking-[0.1em] text-[#2C1A1D] hover:bg-[#2C1A1D]/5"
-              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-1 flex items-center justify-between rounded-xl bg-accent px-4 py-4 text-[12px] font-bold uppercase tracking-[0.14em] text-[#FBF9F5]"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
-              GitHub ↗
+              Start a Project <ArrowUpRight className="h-4 w-4" />
             </a>
           </nav>
         </div>
       </header>
 
       <div
-        className={`fixed inset-0 z-30 bg-black/40 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-30 bg-black/50 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
           mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setMobileMenuOpen(false)}
