@@ -16,7 +16,7 @@ export function About() {
           className="mb-8 text-[34px] leading-[1.1] text-text md:text-[48px]"
           style={{ fontFamily: "var(--font-dm-serif), serif" }}
         >
-          Simple websites that do the hard work for you.
+          Your business deserves more than just a website.
         </h2>
 
         <div className="mx-auto h-[1px] w-12 bg-accent/50" />
@@ -25,23 +25,38 @@ export function About() {
           className="mx-auto mt-8 max-w-[580px] text-[15px] leading-[1.85] text-muted md:text-[16.5px]"
           style={{ fontFamily: "var(--font-inter), sans-serif" }}
         >
-          I&apos;m Boluwatife Daniel — the developer behind SoftDev. I build clean, fast websites for businesses that want to look serious online and stop losing customers to slow or outdated pages.
+          I&apos;m <span className="font-semibold text-text">Boluwatife Daniel</span>, the developer behind{" "}
+          <span className="font-semibold text-text">SoftDev</span>. I create modern, thoughtfully designed websites that help businesses present themselves professionally, showcase what they offer, and make it easier for customers to take action.
         </p>
 
         <p
           className="mx-auto mt-4 max-w-[580px] text-[15px] leading-[1.85] text-muted md:text-[16.5px]"
           style={{ fontFamily: "var(--font-inter), sans-serif" }}
         >
-          No bloated templates, no monthly fees, and no confusing tech talk. You tell me what your business needs, and I design, build, and launch the whole thing for you — ready to bring in orders and bookings.
+          From beauty brands and service businesses to growing online stores, I focus on building websites around the way each business actually works — not forcing your business into another generic template.
+        </p>
+
+        <p
+          className="mx-auto mt-4 max-w-[580px] text-[15px] leading-[1.85] text-muted md:text-[16.5px]"
+          style={{ fontFamily: "var(--font-inter), sans-serif" }}
+        >
+          My process is simple: understand your business, bring the right design to life, and build a website that works smoothly across devices.
+        </p>
+
+        <p
+          className="mx-auto mt-8 max-w-[580px] text-[16px] italic leading-[1.7] text-text md:text-[18px]"
+          style={{ fontFamily: "var(--font-dm-serif), serif" }}
+        >
+          Good design gets attention. A good website makes that attention count.
         </p>
 
         <div className="mt-10">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-[10.5px] font-bold uppercase tracking-[0.16em] text-text transition-colors hover:border-accent hover:bg-accent hover:text-[#FBF9F5]"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-7 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-text transition-colors hover:border-accent hover:bg-accent hover:text-[#FBF9F5]"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            Let&apos;s Talk About Your Project →
+            Let&apos;s Build Something →
           </a>
         </div>
       </div>
