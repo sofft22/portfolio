@@ -1,4 +1,4 @@
-import { Check, LayoutDashboard, ShieldCheck, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 
 const POINTS = [
   {
@@ -47,29 +47,9 @@ export function WhyMe() {
           >
             Most businesses get stuck paying monthly fees or relying on a developer for tiny changes. I build websites that give you full control from day one.
           </p>
-
-          <div className="mt-8 inline-flex items-center gap-3 rounded-2xl border border-line bg-surface px-5 py-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
-              <LayoutDashboard className="h-5 w-5" />
-            </div>
-            <div>
-              <p
-                className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                Included with every build
-              </p>
-              <p
-                className="mt-0.5 text-[13.5px] font-medium text-text"
-                style={{ fontFamily: "var(--font-inter), sans-serif" }}
-              >
-                Simple dashboard to manage your content yourself
-              </p>
-            </div>
-          </div>
         </div>
 
-        {/* RIGHT — CLEAN HAIRLINE LIST (NO 4 BOXES) */}
+        {/* RIGHT — CLEAN HAIRLINE LIST */}
         <div className="flex flex-col justify-center divide-y divide-line lg:col-span-7">
           {POINTS.map((point) => (
             <div
@@ -88,7 +68,9 @@ export function WhyMe() {
 
               <div>
                 <h3
-                  className="text-[18px] font-semibold text-text"
+                  className={`text-[18px] font-semibold ${
+                    point.highlight ? "text-accent" : "text-text"
+                  }`}
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
                   {point.title}
