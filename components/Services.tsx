@@ -1,38 +1,51 @@
-import { Globe, ShoppingBag, Wrench } from "lucide-react";
+import { Globe, ShoppingBag, CalendarCheck } from "lucide-react";
 
 const SERVICES = [
   {
     icon: Globe,
-    title: "Business Websites",
-    desc: "A clean, professional website that tells people who you are, what you do, and how to reach you — built to load fast and look great on every phone.",
-    points: ["Landing pages", "Company websites", "Booking pages"],
+    title: "Landing Pages",
+    desc: "A clean, high-impact website that tells people who you are, what you offer, and makes it effortless for them to contact or buy from you.",
+    points: [
+      "1-page business websites",
+      "Clear call-to-action & contact forms",
+      "Loads fast & looks great on phones",
+    ],
   },
   {
     icon: ShoppingBag,
-    title: "Online Stores",
-    desc: "Sell your products online with a store built for real orders — product pages, cart, secure payments, delivery options, and order management.",
-    points: ["Product catalog", "Stripe payments", "Order dashboard"],
+    title: "E-Commerce Stores",
+    desc: "Sell your products online with a store built for real orders — product pages, cart, secure card payments, delivery options, and an order dashboard.",
+    points: [
+      "Product catalog & variations",
+      "Stripe / Paystack checkout",
+      "Automated order management",
+    ],
+    featured: true,
   },
   {
-    icon: Wrench,
-    title: "Custom Builds & Fixes",
-    desc: "Need something specific — a custom feature, an API integration, or an existing site that's slow or broken? I build it or fix it.",
-    points: ["Feature builds", "API integrations", "Performance fixes"],
+    icon: CalendarCheck,
+    title: "Booking Websites",
+    desc: "Let clients see your services, transparent pricing, and book appointments or sessions online without back-and-forth messages.",
+    points: [
+      "Service menus & pricing",
+      "Online booking & deposits",
+      "Customer reminders & details",
+    ],
   },
 ];
 
 export function Services() {
   return (
-    <section id="services" className="mx-auto w-full max-w-[1200px] px-6 py-16 md:py-24">
-      <div className="mb-12 text-center">
+    <section id="services" className="mx-auto w-full max-w-[1280px] scroll-mt-20 px-6 py-20 md:px-10 md:py-28">
+      <div className="mb-14 text-center">
         <p
-          className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#2C1A1D]/50"
+          className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
           What I Do
         </p>
         <h2
-          className="text-[36px] leading-tight text-[#2C1A1D] md:text-[52px]"
+          className="text-[38px] leading-[1.05] text-text md:text-[54px]"
           style={{ fontFamily: "var(--font-dm-serif), serif" }}
         >
           Services
@@ -43,35 +56,59 @@ export function Services() {
         {SERVICES.map((service) => (
           <div
             key={service.title}
-            className="flex flex-col rounded-2xl border border-[#2C1A1D]/10 bg-white p-7 shadow-sm"
+            className={`relative flex flex-col rounded-2xl border p-7 transition-colors md:p-8 ${
+              service.featured
+                ? "border-accent/50 bg-surface shadow-[0_0_40px_var(--accent-soft)]"
+                : "border-line bg-surface"
+            }`}
           >
-            <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#FBF9F5] border border-[#2C1A1D]/10">
-              <service.icon className="h-5 w-5 text-[#2C1A1D]" />
+            {service.featured && (
+              <span
+                className="absolute right-6 top-6 rounded-full bg-accent-soft px-3 py-1 text-[9.5px] font-bold uppercase tracking-[0.18em] text-accent"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Most Popular
+              </span>
+            )}
+
+            <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-line bg-bg">
+              <service.icon className="h-5 w-5 text-accent" />
             </div>
+
             <h3
-              className="mb-3 text-[22px] text-[#2C1A1D]"
+              className="mb-3 text-[24px] text-text"
               style={{ fontFamily: "var(--font-dm-serif), serif" }}
             >
               {service.title}
             </h3>
+
             <p
-              className="mb-5 flex-1 text-[13px] leading-relaxed text-[#2C1A1D]/70"
+              className="mb-6 flex-1 text-[14px] leading-[1.7] text-muted"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               {service.desc}
             </p>
-            <ul className="space-y-1.5">
+
+            <ul className="mb-7 space-y-2.5 border-t border-line pt-5">
               {service.points.map((point) => (
                 <li
                   key={point}
-                  className="flex items-center gap-2 text-[12px] text-[#2C1A1D]/80"
+                  className="flex items-center gap-2.5 text-[13px] text-text/85"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
-                  <span className="h-1 w-1 rounded-full bg-[#2C1A1D]/40" />
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                   {point}
                 </li>
               ))}
             </ul>
+
+            <a
+              href="#contact"
+              className="mt-auto inline-flex items-center justify-between rounded-full border border-line px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.16em] text-text transition-colors hover:border-accent hover:bg-accent hover:text-[#FBF9F5]"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Start a Project <span>→</span>
+            </a>
           </div>
         ))}
       </div>
