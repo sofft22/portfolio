@@ -3,65 +3,63 @@ import { Check } from "lucide-react";
 const POINTS = [
   {
     title: "No recurring hosting fees",
-    desc: "No expensive platforms or unnecessary monthly hosting subscriptions. Just a cost-effective setup.",
+    desc: "No monthly subscriptions or expensive platform fees. Just a cost-effective setup.",
   },
   {
     title: "Manage it yourself",
-    desc: "Add products, update prices, upload images and edit content anytime through your own admin dashboard.",
+    desc: "Add products, update prices, upload images and edit content from your dashboard.",
     highlight: true,
   },
   {
     title: "Designed for your business",
-    desc: "Built around your brand, services and how your customers shop, book or connect with you.",
+    desc: "Built around your brand and how your customers shop, book or connect.",
   },
   {
     title: "Full control, no lock-in",
-    desc: "You own your website and content. No platform restrictions or developer dependency for everyday updates.",
+    desc: "You own your website and content — no platform restrictions or lock-in.",
   },
 ];
 
 export function WhyMe() {
   return (
     <section className="w-full border-t border-line bg-bg transition-colors duration-300">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <div className="mx-auto max-w-[860px] px-6 py-24 text-center md:py-32">
         
-        {/* LEFT — EYEBROW + HEADING */}
-        <div className="lg:col-span-5">
-          <p
-            className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
-            Why Work With Me
-          </p>
+        {/* CENTERED HEADING */}
+        <p
+          className="mb-4 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
+          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+        >
+          Why Work With Me
+        </p>
 
-          <h2
-            className="text-[34px] leading-[1.08] text-text md:text-[48px]"
-            style={{ fontFamily: "var(--font-dm-serif), serif" }}
-          >
-            A website that&apos;s yours to own and yours to run.
-          </h2>
-        </div>
+        <h2
+          className="mx-auto max-w-[680px] text-[34px] leading-[1.1] text-text md:text-[50px]"
+          style={{ fontFamily: "var(--font-dm-serif), serif" }}
+        >
+          A website that&apos;s yours to own and yours to run.
+        </h2>
 
-        {/* RIGHT — 4 CLEAN POINTS */}
-        <div className="flex flex-col divide-y divide-line lg:col-span-7">
+        {/* CENTERED STACKED POINTS WITH SPACE */}
+        <div className="mt-16 flex flex-col gap-10 text-left sm:gap-12">
           {POINTS.map((point) => (
             <div
               key={point.title}
-              className="flex gap-4 py-5 first:pt-0 last:pb-0"
+              className="mx-auto flex w-full max-w-[620px] items-start gap-5"
             >
               <div
-                className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
                   point.highlight
                     ? "bg-accent text-[#FBF9F5]"
                     : "border border-line bg-surface text-accent"
                 }`}
               >
-                <Check className="h-3 w-3" />
+                <Check className="h-3.5 w-3.5" />
               </div>
 
               <div>
                 <h3
-                  className={`text-[16.5px] font-semibold ${
+                  className={`text-[18px] font-semibold ${
                     point.highlight ? "text-accent" : "text-text"
                   }`}
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -69,7 +67,7 @@ export function WhyMe() {
                   {point.title}
                 </h3>
                 <p
-                  className="mt-1 max-w-[520px] text-[13.5px] leading-[1.65] text-muted"
+                  className="mt-2 text-[14.5px] leading-[1.7] text-muted"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
                   {point.desc}
