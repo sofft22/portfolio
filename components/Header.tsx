@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Sun, Moon, ArrowUpRight } from "lucide-react";
@@ -17,11 +17,7 @@ export function Header() {
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(0);
-  const [hidden, setHidden] = useState(false);
   const [heroHeight, setHeroHeight] = useState(0);
-
-  const lastY = useRef(0);
-  const ticking = useRef(false);
 
   useEffect(() => setMounted(true), []);
 
@@ -37,21 +33,7 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      if (ticking.current) return;
-      ticking.current = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const diff = y - lastY.current;
-        setScrolled(y);
-
-        if (y > 50 && diff > 5) setHidden(true);
-        else if (diff < -5 || y <= 50) setHidden(false);
-
-        lastY.current = y;
-        ticking.current = false;
-      });
-    };
+    const onScroll = () => setScrolled(window.scrollY);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -63,7 +45,6 @@ export function Header() {
     };
   }, [mobileMenuOpen]);
 
-  // Only transparent while sitting on top of the Hero
   const overHero = heroHeight > 0 && scrolled < heroHeight - 40;
   const isDark = mounted && theme === "dark";
 
@@ -78,9 +59,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed left-0 right-0 top-0 z-40 transition-[background-color,border-color,transform] duration-300 ease-out ${
-          hidden ? "-translate-y-full" : "translate-y-0"
-        }`}
+        className="fixed left-0 right-0 top-0 z-40 transition-[background-color,border-color] duration-300 ease-out"
         style={{
           backgroundColor: overHero ? "transparent" : "var(--bg)",
           borderBottom: overHero ? "1px solid transparent" : "1px solid var(--line)",
@@ -93,7 +72,7 @@ export function Header() {
               className={`text-[15px] font-bold uppercase leading-none tracking-[0.18em] ${headerTextClass}`}
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
-              Boluwatife<span className="text-accent">.</span>
+              SoftDev<span className="text-accent">.</span>
             </span>
           </Link>
 
@@ -165,7 +144,7 @@ export function Header() {
             className={`text-[14px] font-bold uppercase tracking-[0.18em] ${headerTextClass}`}
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            Boluwatife<span className="text-accent">.</span>
+            SoftDev<span className="text-accent">.</span>
           </Link>
 
           <button
