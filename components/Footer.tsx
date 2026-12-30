@@ -19,7 +19,7 @@ export function Footer() {
           className="text-[12px] text-[#FBF9F5]/60"
           style={{ fontFamily: "var(--font-inter), sans-serif" }}
         >
-          © {new Date().getFullYear()} Boluwatife Daniel · All rights reserved.
+          © {new Date().getFullYear()} SoftDev · All rights reserved.
         </p>
 
         <a
