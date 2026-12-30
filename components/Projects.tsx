@@ -7,31 +7,25 @@ const PROJECTS = [
   {
     title: "Mocktopia Treats",
     domain: "mocktopiatreats.com",
-    features:
-      "Custom box builder · Weight-based delivery · Stripe checkout · Reviews · Admin dashboard",
     live: "https://mocktopiatreats.com",
     video: "/MOCKTOPIA.MP4",
-    poster: "/MOCKTOPIA.PNG",
+    poster: "/MOCKTOPIA.png",
     posterMobile: "/MOCKTOPIA-MOBILE.PNG",
   },
   {
     title: "Zabak Mua",
     domain: "zabakmua.com",
-    features:
-      "Services & add-on pricing · Online booking · Deposits · Mobile-first",
     live: "https://zabakmua.com",
     video: "/ZABAKMUA.MP4",
-    poster: "/ZABAKMUA.PNG",
+    poster: "/ZABAKMUA.png",
     posterMobile: "/ZABAKMUA-MOBILE.PNG",
   },
   {
     title: "M.A Luxury",
     domain: "maluxury.co.uk",
-    features:
-      "Editorial design · Fast loading · Mobile-first · Built for trust",
     live: "https://maluxury.co.uk",
     video: "/MALUXURY.MP4",
-    poster: "/MALUXURY.PNG",
+    poster: "/MALUXURY.png",
     posterMobile: "/MALUXURY-MOBILE.PNG",
   },
 ];
@@ -112,23 +106,16 @@ function ProjectSlide({
         </div>
       </div>
 
-      {/* MINIMAL INFO — NO BIG TITLES */}
-      <div className="mt-4 flex flex-col items-center gap-2.5 text-center sm:flex-row sm:justify-between sm:text-left">
-        <p
-          className="max-w-[520px] text-[12.5px] leading-relaxed text-muted"
-          style={{ fontFamily: "var(--font-inter), sans-serif" }}
-        >
-          {project.features}
-        </p>
-
+      {/* ONLY VISIT LIVE SITE LINK UNDERNEATH */}
+      <div className="mt-4 text-center">
         <a
           href={project.live}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-accent transition-opacity hover:opacity-75"
+          className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-accent transition-opacity hover:opacity-75"
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
-          Visit Live Site <ExternalLink className="h-3 w-3" />
+          Visit Live Site <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </div>
     </article>
