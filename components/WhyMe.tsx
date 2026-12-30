@@ -19,10 +19,10 @@ export function WhyMe() {
         </p>
 
         <h2
-          className="mx-auto max-w-[620px] text-[34px] leading-[1.1] text-text md:text-[50px]"
+          className="mx-auto max-w-[520px] text-[32px] leading-[1.1] text-text md:text-[46px]"
           style={{ fontFamily: "var(--font-dm-serif), serif" }}
         >
-          A website that&apos;s yours to own and yours to run.
+          Yours to own. Yours to run.
         </h2>
 
         <div className="mt-14 grid grid-cols-1 gap-5 text-left sm:grid-cols-2 sm:gap-6">
