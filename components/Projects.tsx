@@ -12,7 +12,8 @@ const PROJECTS = [
       "Custom box builder · Weight-based delivery · Stripe checkout · Reviews · Admin dashboard",
     live: "https://mocktopiatreats.com",
     video: "/MOCKTOPIA.MP4",
-    poster: "/MOCKTOPIA.png",
+    poster: "/MOCKTOPIA.PNG",
+    posterMobile: "/MOCKTOPIA-MOBILE.PNG",
   },
   {
     title: "Zabak Mua",
@@ -22,7 +23,8 @@ const PROJECTS = [
       "Services & add-on pricing · Online booking · Deposits · Mobile-first",
     live: "https://zabakmua.com",
     video: "/ZABAKMUA.MP4",
-    poster: "/ZABAKMUA.png",
+    poster: "/ZABAKMUA.PNG",
+    posterMobile: "/ZABAKMUA-MOBILE.PNG",
   },
   {
     title: "M.A Luxury",
@@ -32,7 +34,8 @@ const PROJECTS = [
       "Editorial design · Fast loading · Mobile-first · Built for trust",
     live: "https://maluxury.co.uk",
     video: "/MALUXURY.MP4",
-    poster: "/MALUXURY.png",
+    poster: "/MALUXURY.PNG",
+    posterMobile: "/MALUXURY-MOBILE.PNG",
   },
 ];
 
@@ -67,13 +70,23 @@ function ProjectSlide({
   return (
     <article className="w-[88vw] max-w-[760px] shrink-0 snap-center sm:w-[78vw] lg:w-[680px]">
       {/* VIDEO FRAME */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-surface-alt sm:aspect-[16/11] lg:aspect-[16/10]">
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-surface-alt sm:aspect-[16/11] lg:aspect-[16/10]">
+        
+        {/* Mobile poster (hidden on md+) */}
+        <img
+          src={project.posterMobile || project.poster}
+          alt={`${project.title} preview`}
+          className="absolute inset-0 h-full w-full object-cover object-top md:hidden"
+        />
+
+        {/* Desktop poster (hidden below md) */}
         <img
           src={project.poster}
           alt={`${project.title} preview`}
-          className="absolute inset-0 h-full w-full object-cover object-top"
+          className="absolute inset-0 hidden h-full w-full object-cover object-top md:block"
         />
 
+        {/* Shared video on top */}
         <video
           ref={videoRef}
           src={project.video}
