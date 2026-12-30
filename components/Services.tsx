@@ -5,22 +5,22 @@ const SERVICES = [
     icon: Globe,
     title: "Landing Pages",
     points: [
-      "1-page business website",
-      "Contact & WhatsApp buttons",
-      "Fast & mobile-ready",
-      "Found on Google",
-      "Clean, modern design",
+      "Service businesses",
+      "Restaurants & cafés",
+      "Salons & local shops",
+      "Personal brands & coaches",
+      "Professionals & consultants",
     ],
   },
   {
     icon: ShoppingBag,
     title: "Online Stores",
     points: [
-      "Products, prices & variations",
-      "Card payments (Stripe / Paystack)",
-      "Upload products yourself",
-      "Order management dashboard",
-      "Weight-based or flat delivery",
+      "Bakers & food brands",
+      "Fashion & clothing brands",
+      "Beauty & skincare brands",
+      "Luxury & boutique stores",
+      "Retail & product businesses",
     ],
     featured: true,
   },
@@ -28,11 +28,11 @@ const SERVICES = [
     icon: CalendarCheck,
     title: "Booking Websites",
     points: [
-      "Services & pricing list",
-      "Online booking & deposits",
-      "Update services & photos yourself",
-      "No back-and-forth messages",
-      "Works smoothly on phones",
+      "Salons & stylists",
+      "Makeup artists & beauty pros",
+      "Tattoo & lash studios",
+      "Spa & wellness centers",
+      "Consultants & coaches",
     ],
   },
 ];
@@ -82,13 +82,20 @@ export function Services() {
             </div>
 
             <h3
-              className="mb-6 text-[24px] leading-tight text-text"
+              className="mb-5 text-[24px] leading-tight text-text"
               style={{ fontFamily: "var(--font-dm-serif), serif" }}
             >
               {service.title}
             </h3>
 
-            <ul className="mt-auto space-y-3 border-t border-line pt-5">
+            <p
+              className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-muted"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Ideal for
+            </p>
+
+            <ul className="mt-auto space-y-3 border-t border-line pt-4">
               {service.points.map((point) => (
                 <li
                   key={point}
