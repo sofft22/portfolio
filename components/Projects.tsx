@@ -42,7 +42,7 @@ const PROJECTS = [
   },
 ];
 
-function ProjectShowcase({
+function ProjectSlide({
   project,
 }: {
   project: (typeof PROJECTS)[number];
@@ -63,7 +63,7 @@ function ProjectShowcase({
           }
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.5 }
     );
 
     observer.observe(video);
@@ -71,9 +71,9 @@ function ProjectShowcase({
   }, []);
 
   return (
-    <div className="w-full border-b border-line pb-12 last:border-b-0 last:pb-0 md:pb-16">
-      {/* VIDEO FRAME — TALL ON MOBILE, BALANCED ON DESKTOP */}
-      <div className="relative mx-auto w-full max-w-[1040px] overflow-hidden rounded-2xl bg-surface-alt aspect-[4/5] sm:aspect-[16/11] md:aspect-[16/9]">
+    <article className="w-[88vw] max-w-[760px] shrink-0 snap-center sm:w-[78vw] lg:w-[680px]">
+      {/* VIDEO FRAME */}
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-surface-alt sm:aspect-[16/11] lg:aspect-[16/10]">
         <img
           src={project.poster}
           alt={`${project.title} preview`}
@@ -91,7 +91,7 @@ function ProjectShowcase({
           className="relative z-10 h-full w-full object-cover object-top"
         />
 
-        {/* Minimal browser bar */}
+        {/* Browser chrome */}
         <div className="pointer-events-none absolute left-0 right-0 top-0 z-20 flex items-center justify-between border-b border-white/10 bg-black/40 px-3 py-2 backdrop-blur-md sm:px-4 sm:py-2.5">
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-[#E06A43]" />
@@ -108,8 +108,8 @@ function ProjectShowcase({
         </div>
       </div>
 
-      {/* CENTERED PROJECT INFO */}
-      <div className="mx-auto mt-6 flex max-w-[840px] flex-col items-center text-center">
+      {/* TEXT UNDER VIDEO */}
+      <div className="mt-6 text-center">
         <p
           className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-accent"
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -123,9 +123,8 @@ function ProjectShowcase({
           {project.title}
         </h3>
 
-        {/* PROBLEM & SOLUTION */}
-        <div className="mt-5 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-          <div className="rounded-xl border border-line bg-surface px-5 py-4 text-left">
+        <div className="mt-5 grid grid-cols-1 gap-3 text-left sm:grid-cols-2 sm:gap-4">
+          <div className="rounded-xl border border-line bg-surface px-5 py-4">
             <p
               className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-muted"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -133,14 +132,14 @@ function ProjectShowcase({
               Problem
             </p>
             <p
-              className="text-[13.5px] leading-[1.65] text-text/85"
+              className="text-[13px] leading-[1.6] text-text/85"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               {project.problem}
             </p>
           </div>
 
-          <div className="rounded-xl border border-accent/35 bg-accent-soft/40 px-5 py-4 text-left">
+          <div className="rounded-xl border border-accent/35 bg-accent-soft/40 px-5 py-4">
             <p
               className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-accent"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -148,7 +147,7 @@ function ProjectShowcase({
               Solution
             </p>
             <p
-              className="text-[13.5px] leading-[1.65] text-text/90"
+              className="text-[13px] leading-[1.6] text-text/90"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               {project.solution}
@@ -156,7 +155,6 @@ function ProjectShowcase({
           </div>
         </div>
 
-        {/* Single subtle link instead of a heavy repeated button */}
         <a
           href={project.live}
           target="_blank"
@@ -167,47 +165,97 @@ function ProjectShowcase({
           Visit Live Site <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </div>
-    </div>
+    </article>
   );
 }
 
 export function Projects() {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+
+  const scroll = (dir: "left" | "right") => {
+    const el = trackRef.current;
+    if (!el) return;
+    const amount = el.clientWidth * 0.85;
+    el.scrollBy({ left: dir === "left" ? -amount : amount, behavior: "smooth" });
+  };
+
   return (
     <section
       id="work"
-      className="w-full scroll-mt-20 border-t border-line bg-surface-alt/50 transition-colors duration-300"
+      className="w-full scroll-mt-20 border-t border-line bg-surface-alt/50 py-16 transition-colors duration-300 md:py-24"
     >
-      <div className="mx-auto max-w-[1200px] px-4 py-16 text-center sm:px-6 md:px-10 md:py-24">
-        <div className="mx-auto mb-12 max-w-[640px] md:mb-16">
-          <p
-            className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
+      {/* HEADER */}
+      <div className="mx-auto max-w-[1200px] px-6 text-center md:px-10">
+        <p
+          className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
+          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+        >
+          Selected Work
+        </p>
+        <h2
+          className="text-[34px] leading-[1.05] text-text md:text-[52px]"
+          style={{ fontFamily: "var(--font-dm-serif), serif" }}
+        >
+          Recent projects
+        </h2>
+
+        {/* SLIDER CONTROLS */}
+        <div className="mt-6 flex items-center justify-center gap-3">
+          <button
+            onClick={() => scroll("left")}
+            aria-label="Previous project"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-text transition-colors hover:border-accent hover:text-accent"
+          >
+            ←
+          </button>
+          <span
+            className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            Selected Work
-          </p>
-          <h2
-            className="text-[34px] leading-[1.05] text-text md:text-[52px]"
-            style={{ fontFamily: "var(--font-dm-serif), serif" }}
+            Swipe / Drag to explore
+          </span>
+          <button
+            onClick={() => scroll("right")}
+            aria-label="Next project"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-text transition-colors hover:border-accent hover:text-accent"
           >
-            Recent projects
-          </h2>
+            →
+          </button>
         </div>
+      </div>
 
-        <div className="flex flex-col gap-14 md:gap-20">
-          {PROJECTS.map((project) => (
-            <ProjectShowcase key={project.title} project={project} />
-          ))}
-        </div>
+      {/* HORIZONTAL TRACK */}
+      <div
+        ref={trackRef}
+        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-6 pb-4 md:mt-14 md:gap-8 md:px-10"
+      >
+        {PROJECTS.map((project) => (
+          <ProjectSlide key={project.title} project={project} />
+        ))}
 
-        {/* ONE shared CTA at the bottom instead of repeated pills */}
-        <div className="mt-16">
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FBF9F5] transition-all hover:bg-accent-bright hover:scale-[1.02]"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
-            Start a Project Like These <ArrowUpRight className="h-4 w-4" />
-          </a>
+        {/* FINAL CTA SLIDE */}
+        <div className="flex w-[80vw] max-w-[380px] shrink-0 snap-center items-center justify-center px-4 text-center sm:w-[50vw]">
+          <div className="rounded-2xl border border-line bg-surface px-8 py-10">
+            <h3
+              className="text-[28px] leading-tight text-text"
+              style={{ fontFamily: "var(--font-dm-serif), serif" }}
+            >
+              Want something like these?
+            </h3>
+            <p
+              className="mt-3 text-[14px] leading-relaxed text-muted"
+              style={{ fontFamily: "var(--font-inter), sans-serif" }}
+            >
+              Let&apos;s build a website that works as hard as you do.
+            </p>
+            <a
+              href="#contact"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FBF9F5] transition-all hover:bg-accent-bright hover:scale-[1.03]"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Start a Project <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
