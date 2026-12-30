@@ -13,10 +13,10 @@ export function About() {
         </p>
 
         <h2
-          className="mb-8 text-[34px] leading-[1.1] text-text md:text-[48px]"
+          className="mx-auto mb-8 max-w-[520px] text-[32px] leading-[1.1] text-text md:text-[46px]"
           style={{ fontFamily: "var(--font-dm-serif), serif" }}
         >
-          Your business deserves more than just a website.
+          More than just a website.
         </h2>
 
         <div className="mx-auto h-[1px] w-12 bg-accent/50" />
@@ -25,7 +25,7 @@ export function About() {
           className="mx-auto mt-8 max-w-[560px] text-[15px] leading-[1.8] text-muted md:text-[16.5px]"
           style={{ fontFamily: "var(--font-inter), sans-serif" }}
         >
-          I&apos;m <span className="font-semibold text-text">Boluwatife Daniel</span>, the developer behind{" "}
+          I&apos;m the developer behind{" "}
           <span className="font-semibold text-text">SoftDev</span>. I create modern, thoughtfully designed websites that help businesses look professional and turn visitors into customers.
         </p>
 
