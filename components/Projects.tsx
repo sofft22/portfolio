@@ -7,7 +7,6 @@ const PROJECTS = [
   {
     title: "Mocktopia Treats",
     domain: "mocktopiatreats.com",
-    type: "E-Commerce Store",
     features:
       "Custom box builder · Weight-based delivery · Stripe checkout · Reviews · Admin dashboard",
     live: "https://mocktopiatreats.com",
@@ -18,7 +17,6 @@ const PROJECTS = [
   {
     title: "Zabak Mua",
     domain: "zabakmua.com",
-    type: "Booking Website",
     features:
       "Services & add-on pricing · Online booking · Deposits · Mobile-first",
     live: "https://zabakmua.com",
@@ -29,7 +27,6 @@ const PROJECTS = [
   {
     title: "M.A Luxury",
     domain: "maluxury.co.uk",
-    type: "Luxury Brand Website",
     features:
       "Editorial design · Fast loading · Mobile-first · Built for trust",
     live: "https://maluxury.co.uk",
@@ -72,21 +69,21 @@ function ProjectSlide({
       {/* VIDEO FRAME */}
       <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-surface-alt sm:aspect-[16/11] lg:aspect-[16/10]">
         
-        {/* Mobile poster (hidden on md+) */}
+        {/* Mobile poster */}
         <img
           src={project.posterMobile || project.poster}
           alt={`${project.title} preview`}
           className="absolute inset-0 h-full w-full object-cover object-top md:hidden"
         />
 
-        {/* Desktop poster (hidden below md) */}
+        {/* Desktop poster */}
         <img
           src={project.poster}
           alt={`${project.title} preview`}
           className="absolute inset-0 hidden h-full w-full object-cover object-top md:block"
         />
 
-        {/* Shared video on top */}
+        {/* Shared video */}
         <video
           ref={videoRef}
           src={project.video}
@@ -115,23 +112,10 @@ function ProjectSlide({
         </div>
       </div>
 
-      {/* SIMPLE INFO UNDER VIDEO */}
-      <div className="mt-6 text-center">
+      {/* MINIMAL INFO — NO BIG TITLES */}
+      <div className="mt-4 flex flex-col items-center gap-2.5 text-center sm:flex-row sm:justify-between sm:text-left">
         <p
-          className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-accent"
-          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-        >
-          {project.type}
-        </p>
-        <h3
-          className="text-[26px] leading-[1.08] text-text md:text-[34px]"
-          style={{ fontFamily: "var(--font-dm-serif), serif" }}
-        >
-          {project.title}
-        </h3>
-
-        <p
-          className="mx-auto mt-3 max-w-[520px] text-[13.5px] leading-[1.7] text-muted"
+          className="max-w-[520px] text-[12.5px] leading-relaxed text-muted"
           style={{ fontFamily: "var(--font-inter), sans-serif" }}
         >
           {project.features}
@@ -141,10 +125,10 @@ function ProjectSlide({
           href={project.live}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-accent transition-opacity hover:opacity-75"
+          className="inline-flex shrink-0 items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-accent transition-opacity hover:opacity-75"
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
-          Visit Live Site <ExternalLink className="h-3.5 w-3.5" />
+          Visit Live Site <ExternalLink className="h-3 w-3" />
         </a>
       </div>
     </article>
@@ -164,28 +148,12 @@ export function Projects() {
   return (
     <section
       id="work"
-      className="w-full scroll-mt-20 border-t border-line bg-surface-alt/50 py-16 transition-colors duration-300 md:py-24"
+      className="w-full scroll-mt-20 border-t border-line bg-surface-alt/50 py-14 transition-colors duration-300 md:py-20"
     >
-      {/* HEADER */}
-      <div className="mx-auto max-w-[1200px] px-6 text-center md:px-10">
-        <p
-          className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"
-          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-        >
-          Selected Work
-        </p>
-        <h2
-          className="text-[34px] leading-[1.05] text-text md:text-[52px]"
-          style={{ fontFamily: "var(--font-dm-serif), serif" }}
-        >
-          Recent projects
-        </h2>
-      </div>
-
       {/* HORIZONTAL TRACK */}
       <div
         ref={trackRef}
-        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-6 pb-4 md:mt-14 md:gap-8 md:px-10"
+        className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-6 pb-4 md:gap-8 md:px-10"
       >
         {PROJECTS.map((project) => (
           <ProjectSlide key={project.title} project={project} />
@@ -195,13 +163,13 @@ export function Projects() {
         <div className="flex w-[80vw] max-w-[380px] shrink-0 snap-center items-center justify-center px-4 text-center sm:w-[50vw]">
           <div className="rounded-2xl border border-line bg-surface px-8 py-10">
             <h3
-              className="text-[28px] leading-tight text-text"
+              className="text-[26px] leading-tight text-text"
               style={{ fontFamily: "var(--font-dm-serif), serif" }}
             >
               Want something like these?
             </h3>
             <p
-              className="mt-3 text-[14px] leading-relaxed text-muted"
+              className="mt-3 text-[13.5px] leading-relaxed text-muted"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
               Let&apos;s build a website that works as hard as you do.
@@ -217,12 +185,12 @@ export function Projects() {
         </div>
       </div>
 
-      {/* SLIDER CONTROLS UNDER THE TRACK */}
-      <div className="mt-6 flex items-center justify-center gap-3 md:mt-8">
+      {/* SLIDER CONTROLS */}
+      <div className="mt-5 flex items-center justify-center gap-3 md:mt-6">
         <button
           onClick={() => scroll("left")}
           aria-label="Previous project"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-text transition-colors hover:border-accent hover:text-accent"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-text transition-colors hover:border-accent hover:text-accent"
         >
           ←
         </button>
@@ -235,7 +203,7 @@ export function Projects() {
         <button
           onClick={() => scroll("right")}
           aria-label="Next project"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-text transition-colors hover:border-accent hover:text-accent"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-text transition-colors hover:border-accent hover:text-accent"
         >
           →
         </button>
