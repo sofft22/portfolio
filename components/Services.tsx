@@ -13,6 +13,7 @@ const PROJECTS = [
     live: "https://mocktopiatreats.com",
     video: "/MOCKTOPIA.MP4",
     poster: "/MOCKTOPIA.png",
+    posterMobile: "/MOCKTOPIA-MOBILE.png",
   },
   {
     title: "Zabak Mua",
@@ -23,6 +24,7 @@ const PROJECTS = [
     live: "https://zabakmua.com",
     video: "/ZABAKMUA.MP4",
     poster: "/ZABAKMUA.png",
+    posterMobile: "/ZABAKMUA-MOBILE.png",
   },
   {
     title: "M.A Luxury",
@@ -33,6 +35,7 @@ const PROJECTS = [
     live: "https://maluxury.co.uk",
     video: "/MALUXURY.MP4",
     poster: "/MALUXURY.png",
+    posterMobile: "/MALUXURY-MOBILE.png",
   },
 ];
 
@@ -66,14 +69,24 @@ function ProjectSlide({
 
   return (
     <article className="w-[88vw] max-w-[760px] shrink-0 snap-center sm:w-[78vw] lg:w-[680px]">
-      {/* VIDEO FRAME — slightly taller on mobile */}
+      {/* VIDEO FRAME */}
       <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-surface-alt sm:aspect-[16/11] lg:aspect-[16/10]">
+        
+        {/* Mobile poster (hidden on md+) */}
+        <img
+          src={project.posterMobile || project.poster}
+          alt={`${project.title} preview`}
+          className="absolute inset-0 h-full w-full object-cover object-top md:hidden"
+        />
+
+        {/* Desktop poster (hidden below md) */}
         <img
           src={project.poster}
           alt={`${project.title} preview`}
-          className="absolute inset-0 h-full w-full object-cover object-top"
+          className="absolute inset-0 hidden h-full w-full object-cover object-top md:block"
         />
 
+        {/* Shared video on top */}
         <video
           ref={videoRef}
           src={project.video}
