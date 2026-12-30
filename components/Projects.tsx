@@ -36,30 +36,54 @@ function ProjectSlide({
   project: (typeof PROJECTS)[number];
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const articleRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    const card = articleRef.current;
+    if (!video || !card) return;
+
+    // Force load & try immediate play
+    video.muted = true;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            video.play().catch(() => {});
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(() => {
+                // Retry once metadata is ready if browser blocked early play
+                video.addEventListener(
+                  "canplay",
+                  () => {
+                    video.play().catch(() => {});
+                  },
+                  { once: true }
+                );
+              });
+            }
           } else {
             video.pause();
           }
         });
       },
-      { threshold: 0.5 }
+      {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.15, // triggers as soon as 15% of the slide is visible
+      }
     );
 
-    observer.observe(video);
+    observer.observe(card);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <article className="w-[88vw] max-w-[760px] shrink-0 snap-center sm:w-[78vw] lg:w-[680px]">
+    <article
+      ref={articleRef}
+      className="w-[88vw] max-w-[760px] shrink-0 snap-center sm:w-[78vw] lg:w-[680px]"
+    >
       {/* VIDEO FRAME */}
       <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-surface-alt sm:aspect-[16/11] lg:aspect-[16/10]">
         
@@ -82,10 +106,11 @@ function ProjectSlide({
           ref={videoRef}
           src={project.video}
           poster={project.poster}
+          autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           className="relative z-10 h-full w-full object-cover object-top"
         />
 
@@ -106,7 +131,7 @@ function ProjectSlide({
         </div>
       </div>
 
-      {/* ONLY VISIT LIVE SITE LINK UNDERNEATH */}
+      {/* ONLY VISIT LIVE SITE LINK */}
       <div className="mt-4 text-center">
         <a
           href={project.live}
