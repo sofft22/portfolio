@@ -4,21 +4,21 @@ const SERVICES = [
   {
     icon: Globe,
     title: "Landing Pages",
-    desc: "A clean, high-impact one-page website that makes your business look serious and easy to contact.",
-    points: [
-      "1-page business website",
-      "Contact & WhatsApp buttons",
-      "Fast, mobile-ready & found on Google",
+    desc: "A clean, professional website that makes your business look serious and easy to contact.",
+    forWho: [
+      "Service businesses",
+      "Restaurants & local shops",
+      "Personal brands & professionals",
     ],
   },
   {
     icon: ShoppingBag,
     title: "Online Stores",
     desc: "Sell your products online with secure checkout and effortless order management.",
-    points: [
-      "Products, prices & variations",
-      "Card payments (Stripe / Paystack)",
-      "Upload products yourself via dashboard",
+    forWho: [
+      "Bakers & food brands",
+      "Fashion & beauty brands",
+      "Product & retail businesses",
     ],
     featured: true,
   },
@@ -26,10 +26,10 @@ const SERVICES = [
     icon: CalendarCheck,
     title: "Booking Websites",
     desc: "Show your services clearly and let clients book appointments online anytime.",
-    points: [
-      "Services & pricing list",
-      "Online booking & deposits",
-      "Update services & photos yourself",
+    forWho: [
+      "Salons & stylists",
+      "Makeup artists & beauty pros",
+      "Studios & consultants",
     ],
   },
 ];
@@ -98,26 +98,35 @@ export function Services() {
               {service.desc}
             </p>
 
-            <ul className="mt-auto space-y-3 border-t border-line pt-5">
-              {service.points.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-2.5 text-[13px] leading-snug text-text/85"
-                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
-                >
-                  <span
-                    className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
-                      service.featured
-                        ? "bg-accent text-[#FBF9F5]"
-                        : "bg-accent-soft text-accent"
-                    }`}
+            <div className="mt-auto border-t border-line pt-5">
+              <p
+                className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-muted"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Ideal for
+              </p>
+
+              <ul className="space-y-2.5">
+                {service.forWho.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2.5 text-[13px] leading-snug text-text/85"
+                    style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
-                    <Check className="h-2.5 w-2.5" />
-                  </span>
-                  {point}
-                </li>
-              ))}
-            </ul>
+                    <span
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                        service.featured
+                          ? "bg-accent text-[#FBF9F5]"
+                          : "bg-accent-soft text-accent"
+                      }`}
+                    >
+                      <Check className="h-2.5 w-2.5" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         ))}
       </div>
