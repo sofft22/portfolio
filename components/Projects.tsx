@@ -7,11 +7,9 @@ const PROJECTS = [
   {
     title: "Mocktopia Treats",
     domain: "mocktopiatreats.com",
-    type: "E-Commerce · Bakery",
-    problem:
-      "Customers were ordering through DMs, making custom boxes and delivery pricing slow to manage.",
-    solution:
-      "Built a full online store with a custom box builder, weight-based delivery, card checkout, reviews, and an admin dashboard.",
+    type: "E-Commerce Store",
+    features:
+      "Custom box builder · Weight-based delivery · Stripe checkout · Reviews · Admin dashboard",
     live: "https://mocktopiatreats.com",
     video: "/MOCKTOPIA.MP4",
     poster: "/MOCKTOPIA.png",
@@ -19,11 +17,9 @@ const PROJECTS = [
   {
     title: "Zabak Mua",
     domain: "zabakmua.com",
-    type: "Booking Platform",
-    problem:
-      "Clients couldn't see service add-ons and deposits clearly, leading to endless back-and-forth before booking.",
-    solution:
-      "Created a clear service menu with transparent add-on pricing, deposits, and a smooth online booking flow.",
+    type: "Booking Website",
+    features:
+      "Services & add-on pricing · Online booking · Deposits · Mobile-first",
     live: "https://zabakmua.com",
     video: "/ZABAKMUA.MP4",
     poster: "/ZABAKMUA.png",
@@ -32,10 +28,8 @@ const PROJECTS = [
     title: "M.A Luxury",
     domain: "maluxury.co.uk",
     type: "Luxury Brand Website",
-    problem:
-      "The brand needed a digital presence that matched the quality of its products and built instant trust.",
-    solution:
-      "Designed an elevated, editorial website that feels premium, loads fast, and works flawlessly on mobile.",
+    features:
+      "Editorial design · Fast loading · Mobile-first · Built for trust",
     live: "https://maluxury.co.uk",
     video: "/MALUXURY.MP4",
     poster: "/MALUXURY.png",
@@ -108,7 +102,7 @@ function ProjectSlide({
         </div>
       </div>
 
-      {/* TEXT UNDER VIDEO */}
+      {/* SIMPLE INFO UNDER VIDEO */}
       <div className="mt-6 text-center">
         <p
           className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-accent"
@@ -123,37 +117,12 @@ function ProjectSlide({
           {project.title}
         </h3>
 
-        <div className="mt-5 grid grid-cols-1 gap-3 text-left sm:grid-cols-2 sm:gap-4">
-          <div className="rounded-xl border border-line bg-surface px-5 py-4">
-            <p
-              className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-muted"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-            >
-              Problem
-            </p>
-            <p
-              className="text-[13px] leading-[1.6] text-text/85"
-              style={{ fontFamily: "var(--font-inter), sans-serif" }}
-            >
-              {project.problem}
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-accent/35 bg-accent-soft/40 px-5 py-4">
-            <p
-              className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-accent"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-            >
-              Solution
-            </p>
-            <p
-              className="text-[13px] leading-[1.6] text-text/90"
-              style={{ fontFamily: "var(--font-inter), sans-serif" }}
-            >
-              {project.solution}
-            </p>
-          </div>
-        </div>
+        <p
+          className="mx-auto mt-3 max-w-[520px] text-[13.5px] leading-[1.7] text-muted"
+          style={{ fontFamily: "var(--font-inter), sans-serif" }}
+        >
+          {project.features}
+        </p>
 
         <a
           href={project.live}
@@ -198,30 +167,6 @@ export function Projects() {
         >
           Recent projects
         </h2>
-
-        {/* SLIDER CONTROLS */}
-        <div className="mt-6 flex items-center justify-center gap-3">
-          <button
-            onClick={() => scroll("left")}
-            aria-label="Previous project"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-text transition-colors hover:border-accent hover:text-accent"
-          >
-            ←
-          </button>
-          <span
-            className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
-            Swipe / Drag to explore
-          </span>
-          <button
-            onClick={() => scroll("right")}
-            aria-label="Next project"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-text transition-colors hover:border-accent hover:text-accent"
-          >
-            →
-          </button>
-        </div>
       </div>
 
       {/* HORIZONTAL TRACK */}
@@ -257,6 +202,30 @@ export function Projects() {
             </a>
           </div>
         </div>
+      </div>
+
+      {/* SLIDER CONTROLS UNDER THE TRACK */}
+      <div className="mt-6 flex items-center justify-center gap-3 md:mt-8">
+        <button
+          onClick={() => scroll("left")}
+          aria-label="Previous project"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-text transition-colors hover:border-accent hover:text-accent"
+        >
+          ←
+        </button>
+        <span
+          className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted"
+          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+        >
+          Swipe / Drag to explore
+        </span>
+        <button
+          onClick={() => scroll("right")}
+          aria-label="Next project"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-text transition-colors hover:border-accent hover:text-accent"
+        >
+          →
+        </button>
       </div>
     </section>
   );
